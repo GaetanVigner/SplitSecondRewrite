@@ -15,15 +15,15 @@
    "bound": false
   },
   "functions": {
-   "total": 62135,
+   "total": 62298,
    "native": 0,
    "verified": 0,
-   "library": 951,
+   "library": 954,
    "middleware": 0,
-   "recompiled": 61184
+   "recompiled": 61344
   },
   "game_functions": {
-   "total": 61184,
+   "total": 61344,
    "native": 0,
    "verified": 0
   }

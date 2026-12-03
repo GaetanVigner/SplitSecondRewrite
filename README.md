@@ -14,7 +14,7 @@
 | **System calls** | 0 of 245 on `any360::sys`, 244 more ready in Any360 |
 | **Graphics** | ReXGlue's GPU emulation |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 61,184 functions rewritten in C++ (0%) |
+| **Game code** | 0 of 61,344 functions rewritten in C++ (0%) |
 
 Updated 2026-12-03. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->

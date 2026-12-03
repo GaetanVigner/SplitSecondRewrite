@@ -11,10 +11,10 @@ Generated on 2026-12-03 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 0 | 245 | 0% | not bound yet: the loader's XexLoadImage of the game's DLLs and the DLLs' own system calls need Any360 to load recompiled modules (see open) |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | not bound yet |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 61,184 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 0 | 951 | 0% | replaced as units, not decompiled |
+| Game functions rewritten in C++ | 0 | 61,344 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 0 | 954 | 0% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 0 | 3,479,047 | 0% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 0 | 3,481,366 | 0% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -308,11 +308,11 @@ Every function of the executable by module (named address ranges; the rest by 1 
 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
-| SPLITSECOND1.DLL (the game) | game | 56,597 | 3,173,667 | 0 | 0 | 56,597 | 0% |
-| SKIPPER.DLL | game | 4,395 | 247,722 | 0 | 0 | 4,395 | 0% |
+| SPLITSECOND1.DLL (the game) | game | 56,718 | 3,175,082 | 0 | 0 | 56,718 | 0% |
+| SKIPPER.DLL | game | 4,430 | 248,271 | 0 | 0 | 4,430 | 0% |
 | XDK D3D runtime (SPLITSECOND1.DLL) | library | 600 | 30,681 | 0 | 0 | 600 | 0% |
-| C runtime (SPLITSECOND1.DLL) | library | 351 | 18,426 | 0 | 0 | 351 | 0% |
-| DEFAULT.XEX (the loader) | game | 192 | 8,551 | 0 | 0 | 192 | 0% |
+| C runtime (SPLITSECOND1.DLL) | library | 354 | 18,439 | 0 | 0 | 354 | 0% |
+| DEFAULT.XEX (the loader) | game | 196 | 8,893 | 0 | 0 | 196 | 0% |
 
 <details><summary>The 0 rewritten functions</summary>
 

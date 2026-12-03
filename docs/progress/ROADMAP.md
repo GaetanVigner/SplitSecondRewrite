@@ -110,17 +110,17 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
 | XDK D3D runtime (SPLITSECOND1.DLL) | 600 | 30,681 | 0 | 0 | 600 |
-| C runtime (SPLITSECOND1.DLL) | 351 | 18,426 | 0 | 0 | 351 |
+| C runtime (SPLITSECOND1.DLL) | 354 | 18,439 | 0 | 0 | 354 |
 
 ## 5. Game code as portable C++
 
-61,184 of 61,184 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+61,344 of 61,344 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| SPLITSECOND1.DLL (the game) | 56,597 | 3,173,667 | 0 | 0 |
-| SKIPPER.DLL | 4,395 | 247,722 | 0 | 0 |
-| DEFAULT.XEX (the loader) | 192 | 8,551 | 0 | 0 |
+| SPLITSECOND1.DLL (the game) | 56,718 | 3,175,082 | 0 | 0 |
+| SKIPPER.DLL | 4,430 | 248,271 | 0 | 0 |
+| DEFAULT.XEX (the loader) | 196 | 8,893 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 
@@ -128,8 +128,9 @@ Order of work: symbol recovery and library recognition first (they shrink this l
 
 - Any360: load a recompiled XEX DLL through XexLoadImage / XexGetProcedureAddress / XexUnloadImage (a host hook into the runtime's module loader).
 - Any360: route the system calls of a title's DLL modules to any360::sys (today a DLL's imports resolve against the runtime's library, not the executable's overrides).
-- Boot on ReXGlue, then on the full binding; capture a race for the GPU inventory.
+- Boots into SPLITSECOND1.DLL on the ReXGlue runtime with the two runtime fixes below (30 s, no fatal error); next: reach a race, then capture it for the GPU inventory.
 
 ## Known problems
 
-- The runtime's guest memory backs 0x80000000-0x8FFFFFFF and 0x90000000-0x9FFFFFFF with the same pages: SPLITSECOND1.DLL (0x88000000) and SKIPPER.DLL (0x98000000) overlap when both are loaded.
+- Runtime fix pending upstream (patch in the Crackdown repo): the 0x90000000-0x9FFFFFFF xex range gets its own backing pages and a module's function table is allocated in the heap that owns its address (SKIPPER.DLL at 0x98000000 and SPLITSECOND1.DLL at 0x88000000 no longer overlap; DEFAULT.XEX at 0x92000000 starts).
+- Runtime fix pending upstream: re-initializing the GPU ring buffer (the loader module shuts its D3D down, the game module starts its own) resets the write pointer too; before, the command processor ran the new empty ring up to the old write pointer.
