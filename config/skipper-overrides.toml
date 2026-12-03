@@ -2,4 +2,45 @@
 
 [functions]
 # Branch target the analyzer does not reach.
-0x980E1568 = { end = 0x980E1578 }
+0x980E1568 = { end = 0x980E1570 }
+0x980E1570 = { end = 0x980E1578 }
+# Entries reached only through pointers in data (vtables, callback tables): found by scanning the image for
+# code addresses that follow a function end (blr / bctr / b / padding).
+0x9806FDC8 = {}
+0x98071F48 = {}
+0x980C6480 = {}
+0x980D02BC = {}
+0x980D5168 = {}
+0x980D53BC = {}
+0x980DA758 = {}
+0x980DBEFC = {}
+0x980DC074 = {}
+0x980DF148 = {}
+0x980E4C20 = {}
+0x980E4C28 = {}
+0x980E4C30 = {}
+0x980E4C38 = {}
+0x980E4C40 = {}
+0x980E4C50 = {}
+0x980E92D8 = {}
+0x980E92E0 = {}
+0x980E92E8 = {}
+0x980E92F0 = {}
+0x980E9300 = {}
+0x980E9308 = {}
+0x980E9310 = {}
+0x980E9318 = {}
+0x980E9320 = {}
+0x980E9328 = {}
+0x980E95A0 = {}
+0x980E9BE8 = {}
+0x980EA8A8 = {}
+0x980EB5F0 = {}
+0x980EBAE0 = {}
+0x980EE430 = {}
+0x980F7EF0 = {}
+0x980FA8D8 = {}
+0x980FD2B8 = {}
+# Entries whose address the code builds with lis + addi (callbacks, thread entries) and that follow a function
+# end: no .pdata entry, so the analyzer does not see them.
+0x9808DE18 = {}

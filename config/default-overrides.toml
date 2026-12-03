@@ -3,3 +3,11 @@
 [functions]
 # Branch target the analyzer does not reach.
 0x9200790C = {}
+# Entries reached only through pointers in data (vtables, callback tables): found by scanning the image for
+# code addresses that follow a function end (blr / bctr / b / padding).
+0x92006470 = {}
+0x920069BC = {}
+0x92006F1C = {}
+0x920098E0 = {}
+# Entries whose address the code builds with lis + addi (callbacks, thread entries) and that follow a function
+# end: no .pdata entry, so the analyzer does not see them.
