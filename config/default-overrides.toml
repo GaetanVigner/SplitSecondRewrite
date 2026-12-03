@@ -1,0 +1,5 @@
+# Manual analysis fixes for Split/Second default.xex (the loader).
+
+[functions]
+# Branch target the analyzer does not reach.
+0x9200790C = {}

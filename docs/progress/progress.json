@@ -1,0 +1,38 @@
+{
+ "title": "Split/Second",
+ "date": "2026-12-03",
+ "system_calls": {
+  "total": 245,
+  "any360": 0,
+  "ready": 244,
+  "runtime": 0,
+  "stub": 1,
+  "missing": 0
+ },
+ "gpu_units": {
+  "total": 285,
+  "native": 285,
+  "bound": false
+ },
+ "functions": {
+  "total": 62135,
+  "native": 0,
+  "verified": 0,
+  "library": 951,
+  "middleware": 0,
+  "recompiled": 61184
+ },
+ "game_functions": {
+  "total": 61184,
+  "native": 0,
+  "verified": 0
+ },
+ "instructions": {
+  "total": 3479047,
+  "native": 0,
+  "verified": 0,
+  "library": 49107,
+  "middleware": 0,
+  "recompiled": 3429940
+ }
+}

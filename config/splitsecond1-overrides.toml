@@ -1,0 +1,9 @@
+# Manual analysis fixes for splitsecond1.dll (the game).
+
+[functions]
+# Branch targets the analyzer does not reach (no .pdata entry); ends at the next .pdata function where known.
+# A leaf without .pdata between 0x8826B200 and the next .pdata function; branched into at 0x8826B258.
+0x8826B200 = { end = 0x8826B2B0 }
+0x8881BE70 = {}
+0x88834E10 = { end = 0x88834E90 }
+0x88AFEE00 = { end = 0x88AFEE10 }

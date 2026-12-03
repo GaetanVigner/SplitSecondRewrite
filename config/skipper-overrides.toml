@@ -1,0 +1,5 @@
+# Manual analysis fixes for skipper.dll.
+
+[functions]
+# Branch target the analyzer does not reach.
+0x980E1568 = { end = 0x980E1578 }

@@ -1,0 +1,11 @@
+# Your copy of the game and everything made from it
+/game
+/generated/default/
+/generated/skipper/
+/generated/splitsecond1/
+/out/
+/tools/rexglue/
+codegen*.log
+cg-*.log
+build*.log
+any360_pipelines.bin*
