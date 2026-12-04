@@ -145,3 +145,25 @@
 0x88CBC0D8 = {}
 0x88CBC0F0 = {}
 0x88CBC108 = {}
+
+# Tail-call thunks right after another one's bctr (vtable forwarders in a run: load, mtctr, bctr), reached only
+# through pointers; no branch crosses them.
+0x882B512C = {}
+0x88495968 = {}
+0x886106E8 = {}
+0x886475D8 = {}
+0x88662A48 = {}
+0x88662F74 = {}
+0x886725C0 = {}
+0x889DA0F0 = {}
+0x889DA130 = {}
+0x88AB17E8 = {}
+0x88C0BA90 = {}
+0x88C0BAA8 = {}
+0x88C0BAC0 = {}
+0x88C794C8 = {}
+0x88C81650 = {}
+0x88C88DCC = {}
+0x88CBC080 = {}
+0x88CBC0A8 = {}
+0x88CBC0C0 = {}
