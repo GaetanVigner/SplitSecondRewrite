@@ -1,7 +1,7 @@
 # Generates the recompiled C++ of the three code modules with the ReXGlue codegen: generated\default (DEFAULT.XEX, the
 # loader), generated\skipper (SKIPPER.DLL) and generated\splitsecond1 (SPLITSECOND1.DLL, the game).
 # game\ is your own copy of the disc (a folder or a junction to it); nothing of the game is in this repository.
-# The SDK must carry Any360's xex module memory patch (Crackdown repository patches/rexglue-sdk 0131): the codegen loads
+# The SDK must carry Any360's xex module memory patch (Crackdown repository patches/rexglue-sdk 0132-xex-module-memory; the game also needs 0133-gpu-ring-reinit): the codegen loads
 # the three images at once, SKIPPER.DLL at 0x98000000 and SPLITSECOND1.DLL at 0x88000000.
 param([string]$Sdk = 'F:\Split-Second\rexglue-sdk-win-amd64')
 $ErrorActionPreference = 'Stop'
