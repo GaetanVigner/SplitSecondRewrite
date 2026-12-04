@@ -4,6 +4,8 @@
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 425607E7); the recompiled C++ is generated on your machine from your disc's DEFAULT.XEX, SKIPPER.DLL and SPLITSECOND1.DLL.
 
+**Built and tested with Any360 0.1.569** ([v0.1.569](https://github.com/GaetanVigner/Any360/releases/tag/v0.1.569), 005f6ee): with `--any360_gpu=true` the game runs on Any360's renderer through its menus into a race (at about 1 FPS in the race, with artifacts the renderer has open).
+
 ## Where the rewrite stands
 
 <!-- progress:begin -->
