@@ -4,7 +4,7 @@
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 425607E7); the recompiled C++ is generated on your machine from your disc's DEFAULT.XEX, SKIPPER.DLL and SPLITSECOND1.DLL.
 
-**Built and tested with Any360 0.1.569** ([v0.1.569](https://github.com/GaetanVigner/Any360/releases/tag/v0.1.569), 005f6ee): with `--any360_gpu=true` the game runs on Any360's renderer through its menus into a race (at about 1 FPS in the race, with artifacts the renderer has open).
+**Built and tested with Any360 0.1.576** ([v0.1.576](https://github.com/GaetanVigner/Any360/releases/tag/v0.1.576), 592aa81): with `--any360_gpu=true` the game runs on Any360's renderer through its menus into a race, drawn clean, at 1.0-1.3 FPS in the race (2026-12-07, 6 quiet cores). The renderer waits for the GPU after each of the race's ~130 memory exports a frame; the generic fix is in progress in Any360.
 
 ## Where the rewrite stands
 
@@ -13,12 +13,12 @@
 
 | | Where it stands |
 |---|---|
-| **System calls** | 0 of 245 on `any360::sys`, 244 more ready in Any360 |
-| **Graphics** | ReXGlue's GPU emulation |
+| **System calls** | 21 of 245 on `any360::sys`, 223 more ready in Any360 (opt-in) |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features (opt-in) |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 61,344 functions rewritten in C++ (0%) |
+| **Game code** | 0 of 61,354 functions rewritten in C++ (0%) |
 
-Updated 2026-12-03. Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-07, built and tested with Any360 0.1.576 (592aa81). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ## What this is
@@ -28,8 +28,8 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 | Step | What runs under the game | State here |
 |---|---|---|
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | the three modules fully translated, each into its own folder of `generated/` (branch targets the analyzer misses are declared in [config/](config/)) |
-| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | not bound yet: the loader's XexLoadImage of the game's DLLs and the DLLs' own system calls need Any360 to load recompiled modules (see open) |
-| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | not bound yet |
+| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | not bound yet (`--any360_sys_groups=none`): the DLL modules' imports are forwarded to the executable's; XAM module loading comes next |
+| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | opt-in, `--any360_gpu=true`: menus and races drawn clean, the race slow (see above) |
 | Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | not started: 24 XDK and C runtime functions found by their instructions (the D3D runtime and the CRT are linked twice, once in each DLL) |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
@@ -55,13 +55,11 @@ How it is designed and how far it is: [the project page](https://github.com/Gaet
 
 ## Running it on Any360
 
-The game does not start yet: the runtime has to load modules based at 0x90000000 and above (see the progress report's open problems).
-
 ```
-splitsecond.exe --any360_gpu=false --any360_sys_groups=none
+splitsecond.exe --any360_gpu=true --any360_sys_groups=none
 ```
 
-Both Any360 bindings are off by default until Any360 loads recompiled DLL modules.
+The game reaches its menus and races on Any360's renderer. The system calls stay on the runtime (`--any360_sys_groups=none`) until Any360 loads XAM for a title made of DLL modules. The window title shows the Any360 version the game was built with.
 
 `--any360_fps_overlay=true` draws Any360's frame counter over the top-left corner of the picture (frames per second, frame time and the slowest of the last half second, median and 10% / 1% lows of the last 512 frames, GPU time a frame): the same for every game on `any360::gfx`, off by default and free when off. The Any360Launcher's Video options switch it on. In game, Any360's keys: F2 shows or hides it, F5 saves a screenshot, F6 profiles every thread, F8 records a GPU capture (docs/GFX.md in Any360).
 

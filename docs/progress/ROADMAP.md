@@ -1,10 +1,10 @@
 # Split/Second: roadmap
 
-Generated on 2026-12-03 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-07 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-0 of 245 imports run on `any360::sys`; 245 do not yet.
+21 of 245 imports run on `any360::sys`; 224 do not yet.
 
 | Group | Calls to switch | Of which Any360 already has | Missing in Any360 |
 |---|---|---|---|
@@ -16,7 +16,6 @@ Generated on 2026-12-03 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 | xam | 89 | 89 | 0 |
 | input | 5 | 5 | 0 |
 | audio | 7 | 7 | 0 |
-| video | 21 | 21 | 0 |
 | other | 2 | 1 | 1 |
 
 <details><summary>stateless: 38 calls</summary>
@@ -67,12 +66,6 @@ Generated on 2026-12-03 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 </details>
 
-<details><summary>video: 21 calls</summary>
-
-`VdCallGraphicsNotificationRoutines` `VdEnableDisableClockGating` `VdEnableRingBufferRPtrWriteBack` `VdGetCurrentDisplayGamma` `VdGetCurrentDisplayInformation` `VdGetSystemCommandBuffer` `VdInitializeEngines` `VdInitializeRingBuffer` `VdInitializeScalerCommandBuffer` `VdIsHSIOTrainingSucceeded` `VdPersistDisplay` `VdQueryVideoFlags` `VdQueryVideoMode` `VdRetrainEDRAM` `VdRetrainEDRAMWorker` `VdSetDisplayMode` `VdSetGraphicsInterruptCallback` `VdSetSystemCommandBufferGpuIdentifierAddress` `VdShutdownEngines` `VdSwap` `XGetVideoMode`
-
-</details>
-
 <details><summary>other: 2 calls</summary>
 
 `MicDeviceRequest` `RmcDeviceRequest` (stub)
@@ -81,14 +74,17 @@ Generated on 2026-12-03 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 ## 2. Graphics on any360::gfx
 
-The title is not bound to `any360::gfx` yet.
+The title draws through `any360::gfx`: opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07).
 
 Still to do: make it the default renderer (today ReXGlue's Xenos emulation is), then drop the emulated GPU from the build.
 
-GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
+- memexport: about 130 exports a frame, each one flushed and waited for (about 130 GPU idles a frame); the generic fix (exports of a batch together, read back at its end, kept in video memory for later draws) is in progress, measured on bench v2 exports-stream
+
+GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
+| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 
@@ -114,11 +110,11 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 
 ## 5. Game code as portable C++
 
-61,344 of 61,344 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+61,354 of 61,354 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| SPLITSECOND1.DLL (the game) | 56,718 | 3,175,082 | 0 | 0 |
+| SPLITSECOND1.DLL (the game) | 56,728 | 3,175,119 | 0 | 0 |
 | SKIPPER.DLL | 4,430 | 248,271 | 0 | 0 |
 | DEFAULT.XEX (the loader) | 196 | 8,893 | 0 | 0 |
 
@@ -126,11 +122,12 @@ Order of work: symbol recovery and library recognition first (they shrink this l
 
 ## 6. This title
 
-- Any360: load a recompiled XEX DLL through XexLoadImage / XexGetProcedureAddress / XexUnloadImage (a host hook into the runtime's module loader).
-- Any360: route the system calls of a title's DLL modules to any360::sys (today a DLL's imports resolve against the runtime's library, not the executable's overrides).
-- Boots into SPLITSECOND1.DLL on the ReXGlue runtime with the two runtime fixes below (30 s, no fatal error); next: reach a race, then capture it for the GPU inventory.
+- Retest the race on the Any360 release with the memexport fix; then a 5-launch FPS baseline (average, median, 1%/10% lows).
+- Any360: load XAM through the module loader so `--any360_sys_groups` can include `xam` for a title made of DLL modules.
+- Bind the system calls (`--any360_sys_groups`) group by group once the race runs at speed.
 
 ## Known problems
 
+- A hang once while loading a race on Any360 0.1.572 (command processor waiting on a memory fence, game threads spinning); not reproduced since.
 - Runtime fix pending upstream (patch in the Crackdown repo): the 0x90000000-0x9FFFFFFF xex range gets its own backing pages and a module's function table is allocated in the heap that owns its address (SKIPPER.DLL at 0x98000000 and SPLITSECOND1.DLL at 0x88000000 no longer overlap; DEFAULT.XEX at 0x92000000 starts).
 - Runtime fix pending upstream: re-initializing the GPU ring buffer (the loader module shuts its D3D down, the game module starts its own) resets the write pointer too; before, the command processor ran the new empty ring up to the old write pointer.

@@ -1,6 +1,6 @@
 # Split/Second: rewrite progress
 
-Generated on 2026-12-03 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.576 (592aa81). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -8,13 +8,13 @@ Generated on 2026-12-03 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
-| System calls on `any360::sys` | 0 | 245 | 0% | not bound yet: the loader's XexLoadImage of the game's DLLs and the DLLs' own system calls need Any360 to load recompiled modules (see open) |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | not bound yet |
+| System calls on `any360::sys` | 21 | 245 | 8.6% | not bound yet: `--any360_sys_groups=none`; the DLL modules' imports are forwarded to the executable's (Any360 0.1.569, module import forwarding), XAM module loading is next |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 61,344 | 0% | 0 more verified against the original in the sandbox |
+| Game functions rewritten in C++ | 0 | 61,354 | 0% | 0 more verified against the original in the sandbox |
 | Library functions (SDK, middleware) replaced | 0 | 954 | 0% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 0 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 0 | 3,481,366 | 0% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 0 | 3,481,403 | 0% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -30,7 +30,7 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 | xam | 0 | 89 | 0 | 0 | 0 | 89 |
 | input | 0 | 5 | 0 | 0 | 0 | 5 |
 | audio | 0 | 7 | 0 | 0 | 0 | 7 |
-| video | 0 | 21 | 0 | 0 | 0 | 21 |
+| video | 21 | 0 | 0 | 0 | 0 | 21 |
 | other | 0 | 1 | 0 | 1 | 0 | 2 |
 
 <details><summary>Every call</summary>
@@ -259,27 +259,27 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 | audio | xboxkrnl | `XAudioUnregisterRenderDriverClient` | ready |
 | audio | xboxkrnl | `XMACreateContext` | ready |
 | audio | xboxkrnl | `XMAReleaseContext` | ready |
-| video | xboxkrnl | `VdCallGraphicsNotificationRoutines` | ready |
-| video | xboxkrnl | `VdEnableDisableClockGating` | ready |
-| video | xboxkrnl | `VdEnableRingBufferRPtrWriteBack` | ready |
-| video | xboxkrnl | `VdGetCurrentDisplayGamma` | ready |
-| video | xboxkrnl | `VdGetCurrentDisplayInformation` | ready |
-| video | xboxkrnl | `VdGetSystemCommandBuffer` | ready |
-| video | xboxkrnl | `VdInitializeEngines` | ready |
-| video | xboxkrnl | `VdInitializeRingBuffer` | ready |
-| video | xboxkrnl | `VdInitializeScalerCommandBuffer` | ready |
-| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | ready |
-| video | xboxkrnl | `VdPersistDisplay` | ready |
-| video | xboxkrnl | `VdQueryVideoFlags` | ready |
-| video | xboxkrnl | `VdQueryVideoMode` | ready |
-| video | xboxkrnl | `VdRetrainEDRAM` | ready |
-| video | xboxkrnl | `VdRetrainEDRAMWorker` | ready |
-| video | xboxkrnl | `VdSetDisplayMode` | ready |
-| video | xboxkrnl | `VdSetGraphicsInterruptCallback` | ready |
-| video | xboxkrnl | `VdSetSystemCommandBufferGpuIdentifierAddress` | ready |
-| video | xboxkrnl | `VdShutdownEngines` | ready |
-| video | xboxkrnl | `VdSwap` | ready |
-| video | xam | `XGetVideoMode` | ready |
+| video | xboxkrnl | `VdCallGraphicsNotificationRoutines` | any360 |
+| video | xboxkrnl | `VdEnableDisableClockGating` | any360 |
+| video | xboxkrnl | `VdEnableRingBufferRPtrWriteBack` | any360 |
+| video | xboxkrnl | `VdGetCurrentDisplayGamma` | any360 |
+| video | xboxkrnl | `VdGetCurrentDisplayInformation` | any360 |
+| video | xboxkrnl | `VdGetSystemCommandBuffer` | any360 |
+| video | xboxkrnl | `VdInitializeEngines` | any360 |
+| video | xboxkrnl | `VdInitializeRingBuffer` | any360 |
+| video | xboxkrnl | `VdInitializeScalerCommandBuffer` | any360 |
+| video | xboxkrnl | `VdIsHSIOTrainingSucceeded` | any360 |
+| video | xboxkrnl | `VdPersistDisplay` | any360 |
+| video | xboxkrnl | `VdQueryVideoFlags` | any360 |
+| video | xboxkrnl | `VdQueryVideoMode` | any360 |
+| video | xboxkrnl | `VdRetrainEDRAM` | any360 |
+| video | xboxkrnl | `VdRetrainEDRAMWorker` | any360 |
+| video | xboxkrnl | `VdSetDisplayMode` | any360 |
+| video | xboxkrnl | `VdSetGraphicsInterruptCallback` | any360 |
+| video | xboxkrnl | `VdSetSystemCommandBufferGpuIdentifierAddress` | any360 |
+| video | xboxkrnl | `VdShutdownEngines` | any360 |
+| video | xboxkrnl | `VdSwap` | any360 |
+| video | xam | `XGetVideoMode` | any360 |
 | other | xboxkrnl | `MicDeviceRequest` | ready |
 | other | xboxkrnl | `RmcDeviceRequest` | stub |
 
@@ -287,7 +287,7 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 
 ## Graphics
 
-What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a title uses a part of it). In this title: not bound yet.
+What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a title uses a part of it). In this title: opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07).
 
 | Family | Native | Not yet | Total |
 |---|---|---|---|
@@ -299,7 +299,7 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 42 | 0 | 42 |
+| texture formats | 42 | 1 | 43 |
 | vertex formats | 15 | 0 | 15 |
 
 ## Game code
@@ -308,7 +308,7 @@ Every function of the executable by module (named address ranges; the rest by 1 
 
 | Module | Kind | Functions | Instructions | Native | Verified | Still recompiled | Native share |
 |---|---|---|---|---|---|---|---|
-| SPLITSECOND1.DLL (the game) | game | 56,718 | 3,175,082 | 0 | 0 | 56,718 | 0% |
+| SPLITSECOND1.DLL (the game) | game | 56,728 | 3,175,119 | 0 | 0 | 56,728 | 0% |
 | SKIPPER.DLL | game | 4,430 | 248,271 | 0 | 0 | 4,430 | 0% |
 | XDK D3D runtime (SPLITSECOND1.DLL) | library | 600 | 30,681 | 0 | 0 | 600 | 0% |
 | C runtime (SPLITSECOND1.DLL) | library | 354 | 18,439 | 0 | 0 | 354 | 0% |
