@@ -1,17 +1,17 @@
 {
  "title": "Split/Second",
- "date": "2026-12-07",
- "any360": "0.1.576 (592aa81)",
+ "date": "2026-12-14",
+ "any360": "0.1.786 (36a6e181)",
  "system_calls": {
   "total": 245,
   "any360": 21,
-  "ready": 223,
+  "ready": 224,
   "runtime": 0,
-  "stub": 1,
+  "stub": 0,
   "missing": 0
  },
  "gpu_units": {
-  "total": 286,
+  "total": 285,
   "native": 285,
   "bound": true
  },

@@ -1,6 +1,6 @@
 # Split/Second: roadmap
 
-Generated on 2026-12-07 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-14 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
@@ -14,9 +14,8 @@ Generated on 2026-12-07 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 | threads | 32 | 32 | 0 |
 | memory | 17 | 17 | 0 |
 | xam | 89 | 89 | 0 |
-| input | 5 | 5 | 0 |
+| input | 7 | 7 | 0 |
 | audio | 7 | 7 | 0 |
-| other | 2 | 1 | 1 |
 
 <details><summary>stateless: 38 calls</summary>
 
@@ -54,21 +53,15 @@ Generated on 2026-12-07 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 </details>
 
-<details><summary>input: 5 calls</summary>
+<details><summary>input: 7 calls</summary>
 
-`XamInputGetCapabilities` `XamInputGetKeystrokeEx` `XamInputGetState` `XamInputSetState` `XamUserGetDeviceContext`
+`MicDeviceRequest` `RmcDeviceRequest` `XamInputGetCapabilities` `XamInputGetKeystrokeEx` `XamInputGetState` `XamInputSetState` `XamUserGetDeviceContext`
 
 </details>
 
 <details><summary>audio: 7 calls</summary>
 
 `XAudioGetSpeakerConfig` `XAudioGetVoiceCategoryVolume` `XAudioRegisterRenderDriverClient` `XAudioSubmitRenderDriverFrame` `XAudioUnregisterRenderDriverClient` `XMACreateContext` `XMAReleaseContext`
-
-</details>
-
-<details><summary>other: 2 calls</summary>
-
-`MicDeviceRequest` `RmcDeviceRequest` (stub)
 
 </details>
 
@@ -80,11 +73,10 @@ Still to do: make it the default renderer (today ReXGlue's Xenos emulation is), 
 
 - memexport: about 130 exports a frame, each one flushed and waited for (about 130 GPU idles a frame); the generic fix (exports of a batch together, read back at its end, kept in video memory for later draws) is in progress, measured on bench v2 exports-stream
 
-GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
-| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 

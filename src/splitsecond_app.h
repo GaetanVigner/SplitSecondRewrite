@@ -27,12 +27,12 @@ class SplitsecondApp : public rex::ReXApp {
     if (config.gpu_plugin.empty()) config.gpu_plugin = "xenos";
   }
 
-  // Any360's GPU with --any360_gpu=true before the title's first Vd* call; then the system calls on any360::sys for the
-  // groups any360_sys_groups names (none by default: the game's code runs in DLL modules, whose system calls reach the
-  // runtime, not these overrides, until Any360 loads recompiled modules).
+  // Any360's GPU (on by default, --any360_gpu=false for the runtime's) before the title's first Vd* call; then the
+  // system calls on any360::sys for every group unless any360_sys_groups names others or none (the DLL modules load
+  // through Any360 since 0.1.663; all groups checked in a race on 0.1.707).
   void OnPostSetup() override {
     splitsecond::StartAny360GraphicsIfAsked();
-    any360::host::rexglue::SetDefaultSystemGroups("none");
+    any360::host::rexglue::SetDefaultSystemGroups("all");
     any360::host::rexglue::StartSystemFromSettings(game_data_root(), user_data_root());
   }
 

@@ -1,0 +1,11 @@
+﻿--any360_gpu=true --any360_gpu_scale=2 --any360_sys_groups=all --any360_gpu_vblank_hz=1000: 7 launches
+  run2.log: dip 1% low 2 FPS, slowest 598.4 ms, 16 over 16.7 ms, texture loading up to 0.18 ms a frame; steady FPS 23-23
+  run5.log: dip 1% low 2 FPS, slowest 679.3 ms, 23 over 16.7 ms, texture loading up to 0.14 ms a frame; steady FPS 31-31
+  run6.log: dip 1% low 2 FPS, slowest 531.1 ms, 33 over 16.7 ms, texture loading up to 0.22 ms a frame; steady FPS 10-29
+  run7.log: dip 1% low 2 FPS, slowest 603.8 ms, 20 over 16.7 ms, texture loading up to 0.18 ms a frame; steady FPS 0-0
+  run8.log: dip 1% low 2 FPS, slowest 633.6 ms, 19 over 16.7 ms, texture loading up to 0.17 ms a frame; steady FPS 11-30
+  run9.log: dip 1% low 2 FPS, slowest 533.9 ms, 38 over 16.7 ms, texture loading up to 0.20 ms a frame; steady FPS 18-38
+  run12.log: dip 1% low 2 FPS, slowest 568.8 ms, 17 over 16.7 ms, texture loading up to 0.18 ms a frame; steady FPS 29-29
+  steady (10 periods): FPS mean 23.6 (median 26.0, min 10.1), 10% low mean 18.2 (median 15.8, min 7.7), 1% low mean 11.1 (median 8.6, min 6.6); process private memory mean 7060 MB, max 7366 MB
+  usage: CPU% of a core mean 303 (median 305) [8 processors allowed, mask 0xFF]; CPU% of the allowed mean 38 (median 38); GPU% mean 80 (median 80); FPS per CPU% mean 0.08 (median 0.09); FPS per GPU% mean 0.30 (median 0.33)
+  dips (7): 1% low mean 1.7, slowest frame mean 592.7 ms, over 16.7 ms mean 23.7, texture loading mean 0.18 ms a frame

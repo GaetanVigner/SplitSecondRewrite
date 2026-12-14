@@ -1,6 +1,6 @@
 # Split/Second: rewrite progress
 
-Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.576 (592aa81). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
+Generated on 2026-12-14 by [Any360](https://github.com/GaetanVigner/Any360)'s `tools/title_progress.py`. Built and tested with Any360 0.1.786 (36a6e181). What is still missing, step by step: [ROADMAP.md](ROADMAP.md). Every function: [functions.csv](functions.csv). Counts: [progress.json](progress.json).
 
 ![Progress](progress.svg)
 
@@ -9,7 +9,7 @@ Generated on 2026-12-07 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | Axis | Done | Of | Share | Notes |
 |---|---|---|---|---|
 | System calls on `any360::sys` | 21 | 245 | 8.6% | not bound yet: `--any360_sys_groups=none`; the DLL modules' imports are forwarded to the executable's (Any360 0.1.569, module import forwarding), XAM module loading is next |
-| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07) |
+| Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 285 | 100% | opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
 | Game functions rewritten in C++ | 0 | 61,354 | 0% | 0 more verified against the original in the sandbox |
 | Library functions (SDK, middleware) replaced | 0 | 954 | 0% | replaced as units, not decompiled |
@@ -28,10 +28,9 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 | threads | 0 | 32 | 0 | 0 | 0 | 32 |
 | memory | 0 | 17 | 0 | 0 | 0 | 17 |
 | xam | 0 | 89 | 0 | 0 | 0 | 89 |
-| input | 0 | 5 | 0 | 0 | 0 | 5 |
+| input | 0 | 7 | 0 | 0 | 0 | 7 |
 | audio | 0 | 7 | 0 | 0 | 0 | 7 |
 | video | 21 | 0 | 0 | 0 | 0 | 21 |
-| other | 0 | 1 | 0 | 1 | 0 | 2 |
 
 <details><summary>Every call</summary>
 
@@ -247,6 +246,8 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 | xam | xboxkrnl | `XexGetProcedureAddress` | ready |
 | xam | xboxkrnl | `XexLoadImage` | ready |
 | xam | xboxkrnl | `XexUnloadImage` | ready |
+| input | xboxkrnl | `MicDeviceRequest` | ready |
+| input | xboxkrnl | `RmcDeviceRequest` | ready |
 | input | xam | `XamInputGetCapabilities` | ready |
 | input | xam | `XamInputGetKeystrokeEx` | ready |
 | input | xam | `XamInputGetState` | ready |
@@ -280,8 +281,6 @@ The 245 kernel and XAM functions the title imports, by the group a title switche
 | video | xboxkrnl | `VdShutdownEngines` | any360 |
 | video | xboxkrnl | `VdSwap` | any360 |
 | video | xam | `XGetVideoMode` | any360 |
-| other | xboxkrnl | `MicDeviceRequest` | ready |
-| other | xboxkrnl | `RmcDeviceRequest` | stub |
 
 </details>
 
@@ -299,7 +298,7 @@ What `any360::gfx` handles of the Xbox 360 GPU (the same for every title; a titl
 | shader ALU vector | 30 | 0 | 30 |
 | shader control flow | 16 | 0 | 16 |
 | shader fetch | 9 | 0 | 9 |
-| texture formats | 42 | 1 | 43 |
+| texture formats | 42 | 0 | 42 |
 | vertex formats | 15 | 0 | 15 |
 
 ## Game code
