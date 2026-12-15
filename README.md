@@ -1,9 +1,14 @@
+<!-- title_readme:header begin 21ac2e1c -->
 # Split/Second (Xbox 360) — native PC recompilation (static recomp) on Any360
 
 **Split/Second on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's three code modules with ReXGlue v0.10.0: DEFAULT.XEX, a small loader, and two XEX DLLs it loads, SKIPPER.DLL and SPLITSECOND1.DLL (the game). It is the first title on Any360 whose code lives in DLL modules.
 
+<!-- title_readme:header end -->
+<!-- title_readme:badges begin 4043691e -->
 [![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.808-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
+<!-- title_readme:badges end -->
+<!-- title_readme:screenshots begin 1db64154 -->
 ## Screenshots
 
 <p align="center">
@@ -13,6 +18,8 @@
 
 Drawn by Any360's Vulkan renderer from our own runs of the recompiled game.
 
+<!-- title_readme:screenshots end -->
+<!-- title_readme:play begin 6006b4f3 -->
 ## Play it
 
 1. Download the latest release: [https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) (Windows x64; no game data in it).
@@ -21,6 +28,8 @@ Drawn by Any360's Vulkan renderer from our own runs of the recompiled game.
 
 **No game data and no game binaries are here.** You need your own copy of the game (the USA/Europe disc, title 425607E7); the recompiled C++ is generated on your machine from your disc's DEFAULT.XEX, SKIPPER.DLL and SPLITSECOND1.DLL.
 
+<!-- title_readme:play end -->
+<!-- title_readme:benchmark begin 2ee44769 -->
 ## Benchmark
 
 Frame rate uncapped, the same route every launch (recorded controller replay from boot into the first race; only launches that reach the race are counted); Windows 11, NVIDIA GPU, game on 8 cores (affinity 0xFF). Each column is one Any360 version, newest on the right; older columns are kept as measured. The lows are the frame rates of the 90th and 99th percentile frame times: the stutter an average hides.
@@ -40,8 +49,11 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 
 - Any360 0.1.728: uncapped; 7 of 12 launches reached the race (the input replay falls out of step with uncapped menus)
 
+<!-- title_readme:benchmark end -->
+<!-- title_readme:progress begin 0d460403 -->
 ## Progress
 
+<!-- title_readme:progress end -->
 <!-- progress:begin -->
 [![Split/Second: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
 
@@ -55,6 +67,7 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
+<!-- title_readme:stages begin df8d89a1 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
@@ -67,6 +80,8 @@ The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](ht
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
+<!-- title_readme:stages end -->
+<!-- title_readme:built-on begin 27a18ac7 -->
 ## Built on
 
 - **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
@@ -87,6 +102,8 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
+<!-- title_readme:built-on end -->
+<!-- title_readme:running begin 2db78d37 -->
 ## Running it
 
 Both bindings are on by default: the game's DLL modules load through Any360, every system call is on `any360::sys` and the GPU on `any360::gfx` (Vulkan). Menus and races play; races are still slow (see the benchmark).
@@ -99,21 +116,29 @@ splitsecond.exe
 
 `--any360_fps_overlay=true` draws Any360's frame counter over the top-left corner of the picture (frames per second, frame time and the slowest of the last half second, median and 10% / 1% lows of the last 512 frames, GPU time a frame): the same for every game on `any360::gfx`, off by default and free when off. The Any360Launcher's Video options switch it on. In game, Any360's keys: F2 shows or hides it, F5 saves a screenshot, F6 profiles every thread, F8 records a GPU capture (docs/GFX.md in Any360).
 
+<!-- title_readme:running end -->
+<!-- title_readme:building begin 02710bc2 -->
 ## Building it yourself
 
-Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `binexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
+Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `bin\rexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
 
 1. Extract your disc into `game\` (for example with [extract-xiso](https://github.com/XboxDev/extract-xiso)), or make `game\` a junction to it, so that `game\default.xex`, `game\skipper.dll` and `game\splitsecond1.dll` exist.
 2. `powershell -File codegen.ps1 -Sdk <sdk>` generates the C++ into `generated\default\`, `generated\skipper\` and `generated\splitsecond1\` (one codegen run per DLL).
 3. `powershell -File build.ps1 -Sdk <sdk> -Any360 <any360> -FFmpeg <headers>` builds `out\build\splitsecond.exe` and one library per DLL module.
 4. Run `out\build\splitsecond.exe`. It finds `game\` next to itself or in the repository; logs are written to `out\build\logs\`.
 
+<!-- title_readme:building end -->
+<!-- title_readme:fork begin da39a3ee -->
+<!-- title_readme:fork end -->
+<!-- title_readme:credits begin 93b75081 -->
 ## Credits
 
 - Split/Second by Black Rock Studio, published by Disney Interactive Studios (2010).
 - [ReXGlue SDK](https://github.com/rexglue/rexglue-sdk), the recompiler and runtime (BSD 3-Clause).
 - [Any360](https://github.com/GaetanVigner/Any360) for the system layer, the renderer and the native library functions.
 
+<!-- title_readme:credits end -->
+<!-- title_readme:legal begin fa506a6d -->
 ## Legal and licence
 
 An unofficial fan project, not affiliated with or endorsed by Disney or Black Rock Studio. It is not a replacement for the game: you still need to own a copy, and nothing of the game is in this repository.
@@ -121,3 +146,5 @@ An unofficial fan project, not affiliated with or endorsed by Disney or Black Ro
 No game data, no game binaries and no keys are in this repository or its releases: you need your own copy of the game.
 
 AI tools (Claude Code) are used for code analysis, development, testing and documentation of this rewrite; changes are directed and tested by the maintainer.
+
+<!-- title_readme:legal end -->
