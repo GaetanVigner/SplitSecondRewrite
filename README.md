@@ -2,7 +2,7 @@
 
 **Split/Second on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's three code modules with ReXGlue v0.10.0: DEFAULT.XEX, a small loader, and two XEX DLLs it loads, SKIPPER.DLL and SPLITSECOND1.DLL (the game). It is the first title on Any360 whose code lives in DLL modules.
 
-[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.728-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.808-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
 ## Screenshots
 
@@ -43,16 +43,6 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 ## Progress
 
 <!-- progress:begin -->
-[![Split/Second: rewrite progress](docs/progress/progress.svg)](docs/progress/PROGRESS.md)
-
-| | Where it stands |
-|---|---|
-| **System calls** | 21 of 245 on `any360::sys`, 224 more ready in Any360 (opt-in) |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features (opt-in) |
-| **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 61,354 functions rewritten in C++ (0%) |
-
-Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
