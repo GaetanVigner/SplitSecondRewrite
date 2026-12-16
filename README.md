@@ -138,10 +138,12 @@ Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXG
 - [Any360](https://github.com/GaetanVigner/Any360) for the system layer, the renderer and the native library functions.
 
 <!-- title_readme:credits end -->
-<!-- title_readme:legal begin fa506a6d -->
+<!-- title_readme:legal begin 7e5b483a -->
 ## Legal and licence
 
 An unofficial fan project, not affiliated with or endorsed by Disney or Black Rock Studio. It is not a replacement for the game: you still need to own a copy, and nothing of the game is in this repository.
+
+License: [GNU Affero General Public License v3.0](LICENSE) for this project's own code. Third-party components keep their own licences; the game's data and assets belong to their owners and are not included.
 
 No game data, no game binaries and no keys are in this repository or its releases: you need your own copy of the game.
 
