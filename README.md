@@ -1,3 +1,7 @@
+<!-- title_readme:icon begin c6a703a2 -->
+<img src="docs/icon.png" alt="Split/Second icon" width="128" height="128" align="right"/>
+
+<!-- title_readme:icon end -->
 <!-- title_readme:header begin 21ac2e1c -->
 # Split/Second (Xbox 360) — native PC recompilation (static recomp) on Any360
 
