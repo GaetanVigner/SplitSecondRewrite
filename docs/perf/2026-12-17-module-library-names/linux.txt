@@ -1,0 +1,33 @@
+﻿# tests/unit/core/dynlib_module_test.cpp on Linux (WSL), built by dynlib-wsl.sh from the SDK at f5337cd + Split/Second's series + 0203
+# (dynlib_posix.cpp and the test as patched; GetExecutableFolder from a /proc/self/exe shim; Catch2 amalgamated; run from /)
+# 2026-12-17T23:36:14.3549544+01:00
+RNG seed: 2449219693
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:36: passed: DynamicLibrary::ModuleFileName("title_skipper") == std::filesystem::path("libtitle_skipper.so") for: "libtitle_skipper.so"
+==
+"libtitle_skipper.so"
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:66: passed: !(missing.LoadModule("rex_test_module_missing", SymbolResolution::kImmediate)) for: !false
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:67: passed: !(missing.error().empty()) for: !false
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:68: passed: !(missing) for: !{?}
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:59: passed: !(bare.Load(std::filesystem::path("rex_test_module_a"), SymbolResolution::kImmediate)) for: !false
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:60: passed: !(bare.error().empty()) for: !false
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:42: passed: std::filesystem::exists(rex::filesystem::GetExecutableFolder() / DynamicLibrary::ModuleFileName(name)) for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:42: passed: std::filesystem::exists(rex::filesystem::GetExecutableFolder() / DynamicLibrary::ModuleFileName(name)) for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:46: passed: a.LoadModule("rex_test_module_a", SymbolResolution::kImmediate) for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:47: passed: b.LoadModule("rex_test_module_b", SymbolResolution::kImmediate) for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:48: passed: a.error().empty() for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:49: passed: b.error().empty() for: true
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:24: passed: id != nullptr for: 0x00007773d43b0100 != nullptr
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:50: passed: LoadedId(a) == 1 for: 1 == 1
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:24: passed: id != nullptr for: 0x00007773d43ab100 != nullptr
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:51: passed: LoadedId(b) == 2 for: 2 == 2
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:24: passed: id != nullptr for: 0x00007773d43b0100 != nullptr
+/mnt/f/Crackdown/scratch/functions-handler/sdk-ss/tests/unit/core/dynlib_module_test.cpp:53: passed: LoadedId(a) == 1 for: 1 == 1
+All tests passed (18 assertions in 4 test cases)
+
+
+Linux 6.6.87.2-microsoft-standard-WSL2
+Ubuntu clang version 20.1.8 (++20250708083436+6fb913d3e2ec-1~exp1~20250708203453.133)
+ldd (Ubuntu GLIBC 2.31-0ubuntu9.18) 2.31
+dynlib_module_tests
+librex_test_module_a.so
+librex_test_module_b.so
