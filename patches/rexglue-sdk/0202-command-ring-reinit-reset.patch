@@ -1,0 +1,67 @@
+diff --git a/include/rex/graphics/command_processor.h b/include/rex/graphics/command_processor.h
+index 4a849fc..d25392f 100644
+--- a/include/rex/graphics/command_processor.h
++++ b/include/rex/graphics/command_processor.h
+@@ -288,6 +288,9 @@ class CommandProcessor {
+ 
+   std::unique_ptr<rex::thread::Event> write_ptr_index_event_;
+   std::atomic<uint32_t> write_ptr_index_;
++  // Set by InitializeRingBuffer (guest thread): the worker restarts reading at the new ring's start. A title that
++  // shuts its D3D down and starts another one (a loader module, then the game module) re-initializes the ring.
++  std::atomic<bool> ring_reset_pending_{false};
+ 
+   // Some titles submit writes beyond the emulated register file range in PM4
+   // packets. Preserve these values so dependent packet logic can still observe
+diff --git a/src/graphics/command_processor.cpp b/src/graphics/command_processor.cpp
+index aebe726..7a784e5 100644
+--- a/src/graphics/command_processor.cpp
++++ b/src/graphics/command_processor.cpp
+@@ -1139,6 +1139,9 @@ void CommandProcessor::WorkerThreadMain() {
+       pending_fns_.pop();
+       fn();
+     }
++    if (ring_reset_pending_.exchange(false)) {
++      read_ptr_index_ = 0;
++    }
+ 
+     uint32_t write_ptr_index = write_ptr_index_.load();
+     if (write_ptr_index == 0xBAADF00D || read_ptr_index_ == write_ptr_index) {
+@@ -1164,10 +1167,10 @@ void CommandProcessor::WorkerThreadMain() {
+         if (poll_background_work) {
+           poll_background_work = PollBackgroundWork();
+         }
+-      } while (worker_running_ && pending_fns_.empty() &&
++      } while (worker_running_ && pending_fns_.empty() && !ring_reset_pending_.load() &&
+                (write_ptr_index == 0xBAADF00D || read_ptr_index_ == write_ptr_index));
+       ReturnFromWait();
+-      if (!worker_running_ || !pending_fns_.empty()) {
++      if (!worker_running_ || !pending_fns_.empty() || ring_reset_pending_.load()) {
+         continue;
+       }
+     }
+@@ -1175,6 +1178,10 @@ void CommandProcessor::WorkerThreadMain() {
+ 
+     // Execute. Note that we handle wraparound transparently.
+     read_ptr_index_ = ExecutePrimaryBuffer(read_ptr_index_, write_ptr_index);
++    if (ring_reset_pending_.load()) {
++      // The ring was re-initialized while this batch ran: what it read belongs to the old ring.
++      continue;
++    }
+ 
+     // TODO(benvanik): use reader->Read_update_freq_ and only issue after moving
+     //     that many indices.
+@@ -1248,9 +1255,13 @@ bool CommandProcessor::SetupContext() {
+ void CommandProcessor::ShutdownContext() {}
+ 
+ void CommandProcessor::InitializeRingBuffer(uint32_t ptr, uint32_t size_log2) {
+-  read_ptr_index_ = 0;
++  // A new ring starts empty: both pointers go back to 0 (the write pointer of a previous ring must not make the worker
++  // run the new, unwritten ring up to it). read_ptr_index_ belongs to the worker thread, which applies the reset.
+   primary_buffer_ptr_ = ptr;
+   primary_buffer_size_ = uint32_t(1) << (size_log2 + 3);
++  write_ptr_index_.store(0);
++  ring_reset_pending_.store(true);
++  write_ptr_index_event_->Set();
+ }
+ 
+ void CommandProcessor::EnableReadPointerWriteBack(uint32_t ptr, uint32_t block_size_log2) {

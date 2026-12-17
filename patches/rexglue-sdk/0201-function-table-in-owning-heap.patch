@@ -1,0 +1,25 @@
+diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
+index eae816c..99d784a 100644
+--- a/src/system/xmemory.cpp
++++ b/src/system/xmemory.cpp
+@@ -943,8 +943,9 @@ bool Memory::InitializeFunctionTable(uint32_t code_base, uint32_t code_size, uin
+       "(+{:08X} thunk reserve)",
+       table_base, table_size, code_base, code_base + code_size, kThunkReserveSize);
+ 
+-  if (!heaps_.v80000000.AllocFixed(
+-          table_base, table_size, 0x10000,
++  BaseHeap* heap = LookupHeap(table_base);
++  if (!heap || !heap->AllocFixed(
++          table_base, table_size, heap->page_size(),
+           memory::kMemoryAllocationReserve | memory::kMemoryAllocationCommit,
+           memory::kMemoryProtectRead | memory::kMemoryProtectWrite)) {
+     REXSYS_ERROR("Failed to allocate function table at {:08X}", table_base);
+@@ -987,7 +988,7 @@ bool Memory::DestroyFunctionTable(uint32_t code_base) {
+   REXSYS_DEBUG("Destroying function table at {:08X}, size {:08X} for code {:08X}-{:08X}",
+                table_base, table_size, logged_code_base, logged_code_base + logged_code_size);
+ 
+-  heaps_.v80000000.Release(table_base);
++  if (BaseHeap* heap = LookupHeap(table_base)) heap->Release(table_base);
+   return true;
+ }
+ 

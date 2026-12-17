@@ -1,7 +1,8 @@
 # Builds splitsecond.exe (Release) into out\build with Visual Studio's Clang, against the ReXGlue SDK install given by -Sdk
 # and the Any360 checkout given by -Any360.
 param(
-    [string]$Sdk = 'F:\Split-Second\rexglue-sdk-win-amd64',
+    # Built from patches\rexglue-sdk by tools\build-rexglue-sdk.ps1 (docs\rexglue-patches.md).
+    [string]$Sdk = 'F:\Split-Second\rexglue-sdk-win-amd64-patchset',
     [string]$Config = 'Release',
     [string]$BuildDir = 'out\build',
     [string]$Any360 = 'F:\Any360\any360',
