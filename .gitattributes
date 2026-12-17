@@ -1,0 +1,2 @@
+# The SDK patches and baseline are hashed and applied on Linux; their bytes must be the same on every checkout.
+patches/rexglue-sdk/* text eol=lf

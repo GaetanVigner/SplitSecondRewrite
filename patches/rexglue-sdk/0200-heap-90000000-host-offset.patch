@@ -1,0 +1,13 @@
+diff --git a/src/system/xmemory.cpp b/src/system/xmemory.cpp
+index 0745bed..eae816c 100644
+--- a/src/system/xmemory.cpp
++++ b/src/system/xmemory.cpp
+@@ -290,7 +290,7 @@ static const struct {
+     {
+         0x90000000,
+         0x9FFFFFFF,
+-        0x0000000080000000ull,
++        0x0000000090000000ull,
+     },
+     //  (512mb) - physical 64k pages
+     {

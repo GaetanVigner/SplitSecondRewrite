@@ -1,0 +1,15 @@
+diff --git a/src/core/memory_posix.cpp b/src/core/memory_posix.cpp
+index b52bf39..594ac12 100644
+--- a/src/core/memory_posix.cpp
++++ b/src/core/memory_posix.cpp
+@@ -483,6 +483,10 @@ FileMappingHandle CreateFileMappingHandle(const std::filesystem::path& path, siz
+     shm_unlink(full_path.c_str());
+     return kFileMappingHandleInvalid;
+   }
++  // The name is only needed to get the descriptor: unlink it now, so the memory goes back to the system when the
++  // process ends however it ends (killed, crashed). A name left in /dev/shm keeps all its pages (the guest memory,
++  // 0.5 GB and more) until a reboot. CloseFileMappingHandle's unlink then finds nothing, which is fine.
++  shm_unlink(full_path.c_str());
+   return static_cast<FileMappingHandle>(ret);
+ #endif
+ }
