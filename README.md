@@ -71,6 +71,20 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
+### XDK library functions on Any360's natives (Any360 0.1.1153, 2026-12-23)
+
+- Bound: the C runtime functions Any360 recognises in all three modules (`any360_bind_xdk_crt`: 17 in SPLITSECOND1.DLL,
+  7 in SKIPPER.DLL, 3 in the executable), and in SPLITSECOND1.DLL `_get_exp`, `_isnan`, `mbtowc`, `strchr`, `strrchr`,
+  `wcslen`, XAPI's `GetLastError` / `SetLastError`, 15 D3D runtime functions on the module's device layout
+  (`src/splitsecond1_xdk_natives.cpp`, `src/d3d_layout.h`), and both modules' D3D GPU wait step.
+- In-game check (`--any360_xdk_verify=true --any360_xdk_unchecked=true`, race route, 240 s, into the race):
+  114,000,000 calls checked against the functions' own code, **0 different**, no error line.
+- Not covered by that check: DrawVerticesUP (declines while verified, so its own code ran), D3DResource_AddRef /
+  Release and D3D_LinkShaders (bound through `ANY360_D3D_BIND`, outside the XDK check), `mbtowc` (not called on this
+  route).
+- Left out: SKIPPER.DLL's `atoi` (its strtol core is a build Any360 does not know yet), SetPredication, RingMakeSpace,
+  BlockUntilIdle (device fields not read yet in this title's layout), UpdateShaderControl (no handler of its own).
+
 <!-- title_readme:stages begin df8d89a1 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
