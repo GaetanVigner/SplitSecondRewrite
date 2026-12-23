@@ -36,6 +36,16 @@ target_link_libraries(splitsecond PRIVATE any360_host_rexglue)
 # SKIPPER.DLL and SPLITSECOND1.DLL (their targets come from generated/rexglue.cmake) call the system as the executable
 # does: their imports forward to its overrides.
 any360_bind_module_targets(splitsecond)
+# The C runtime functions Any360 has natives for, found in each module's generated code by their instructions (Any360's
+# tools/xdk_crt.py) and bound at build time. No module has fibers, so no any360_bind_xapi_fibers.
+any360_bind_xdk_crt(splitsecond "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+any360_bind_xdk_crt(splitsecond_skipper "${CMAKE_CURRENT_SOURCE_DIR}/generated/skipper" MODULE)
+any360_bind_xdk_crt(splitsecond_splitsecond1 "${CMAKE_CURRENT_SOURCE_DIR}/generated/splitsecond1" MODULE)
+# The game module's other XDK library functions and its D3D device layout (src/d3d_layout.h, Any360's
+# tools/d3d_layout_header.py).
+target_sources(splitsecond_splitsecond1 PRIVATE src/splitsecond1_xdk_natives.cpp)
+set_source_files_properties(src/splitsecond1_xdk_natives.cpp TARGET_DIRECTORY splitsecond_splitsecond1
+                            PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 
 # -DSPLITSECOND_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.
