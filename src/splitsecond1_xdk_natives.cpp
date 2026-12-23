@@ -36,8 +36,7 @@ ANY360_XDK_BIND(888FD538, XapiSetLastError)
 
 // The D3D runtime: render state setters through the device fields of the module's layout (state_dirty, vte_control,
 // clip_control, the blend words, reset_index, depth_word, index_buffer), the dirty words' upload at command_cursor,
-// DrawPrimitiveUP's body, resources' type, reference counts and unlock, the format block table, texture dimensions,
-// the shaders' link.
+// DrawPrimitiveUP's body, resources' type, reference counts and unlock, the format block table, texture dimensions.
 ANY360_XDK_BIND(888D4070, KIND(BlendEnable))
 ANY360_XDK_BIND(888D4400, KIND(SeparateAlphaBlend))
 ANY360_XDK_BIND(888D5208, KIND(ViewportEnable))
@@ -52,4 +51,3 @@ ANY360_XDK_BIND(888D1B28, KIND(FormatBlock))
 ANY360_XDK_BIND(888D19C0, KIND(TextureDimensions))
 ANY360_D3D_BIND(888D8720, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(888D9838, ResourceReleaseOrOriginal)
-ANY360_D3D_BIND(888EFE28, LinkShadersOrOriginal)
