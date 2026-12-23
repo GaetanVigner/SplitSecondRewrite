@@ -75,16 +75,17 @@ Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every syste
 
 - Bound: the C runtime functions Any360 recognises in all three modules (`any360_bind_xdk_crt`: 17 in SPLITSECOND1.DLL,
   7 in SKIPPER.DLL, 3 in the executable), and in SPLITSECOND1.DLL `_get_exp`, `_isnan`, `mbtowc`, `strchr`, `strrchr`,
-  `wcslen`, XAPI's `GetLastError` / `SetLastError`, 14 D3D runtime functions on the module's device layout
+  `wcslen`, XAPI's `GetLastError` / `SetLastError`, 11 D3D runtime functions on the module's device layout
   (`src/splitsecond1_xdk_natives.cpp`, `src/d3d_layout.h`), and both modules' D3D GPU wait step.
 - In-game check (`--any360_xdk_verify=true --any360_xdk_unchecked=true`, race route, 240 s, into the race):
   114,000,000 calls checked against the functions' own code, **0 different**, no error line.
-- Not covered by that check: DrawVerticesUP (declines while verified, so its own code ran), D3DResource_AddRef /
-  Release (bound through `ANY360_D3D_BIND`, outside the XDK check), `mbtowc` (not called on this route).
+- Not covered by that check: `mbtowc` (not called on this route).
 - Left out: SKIPPER.DLL's `atoi` (its strtol core is a build Any360 does not know yet), SetPredication, RingMakeSpace,
   BlockUntilIdle (device fields not read yet in this title's layout), UpdateShaderControl (no handler of its own),
-  D3D_LinkShaders (0x888EFE28: its arguments and its byte-8 test match Any360's native by reading, but the in-game
-  XDK check does not cover it; unbound until Any360 has tested the native against this build's code).
+  and every D3D runtime function the in-game check does not cover, unbound until proven against this build's code:
+  D3D_LinkShaders (0x888EFE28: its arguments and its byte-8 test match Any360's native by reading), DrawVerticesUP
+  (0x888E4418: declines while verified, so its own code ran), D3DResource_AddRef / Release (0x888D8720 / 0x888D9838:
+  Any360's `ANY360_D3D_BIND` handlers, outside the XDK check).
 
 <!-- title_readme:stages begin df8d89a1 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
