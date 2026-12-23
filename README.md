@@ -82,7 +82,7 @@ Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every syste
 - Not covered by that check: `mbtowc` (not called on this route), DrawVerticesUP (0x888E4418: declines while
   verified, so its own code ran) and D3DResource_AddRef / Release (0x888D8720 / 0x888D9838: Any360's `ANY360_D3D_BIND`
   handlers, outside the XDK check). Those three are proven instead by Any360's test of its natives against this
-  build's own code (256 calls each, 0 different).
+  build's own code (235, 228 and 256 calls compared, 0 different).
 - Left out: SKIPPER.DLL's `atoi` (its strtol core is a build Any360 does not know yet), SetPredication, RingMakeSpace,
   BlockUntilIdle (device fields not read yet in this title's layout), UpdateShaderControl (no handler of its own),
   D3D_LinkShaders (0x888EFE28: its arguments and its byte-8 test match Any360's native by reading, but neither the
