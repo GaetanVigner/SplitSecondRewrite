@@ -3,7 +3,9 @@
 // (CMakeLists.txt). Each binding keeps the module's own code as its fallback; --any360_xdk_natives=false runs the
 // module's own code alone. Each address is one Any360's db/xdk.json lists for this title (titles/splitsecond/
 // d3d_names.json for the D3D runtime, 0x888D19C0-0x888FA3E0 in titles/splitsecond/modules.json).
+#include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
+#include "any360/host/d3d_selftest.h"
 #include "any360/host/module_imports.h"
 #include "d3d_layout.h"
 
@@ -42,7 +44,12 @@ ANY360_XDK_BIND(888D4400, KIND(SeparateAlphaBlend))
 ANY360_XDK_BIND(888D5208, KIND(ViewportEnable))
 ANY360_XDK_BIND(888D55C8, FIELD(kPrimitiveResetIndex))
 ANY360_XDK_BIND(888D5828, FIELD(kHiZControlByte1))
-ANY360_XDK_BIND(888DBC78, KIND(SetIndices))
+// SetIndices (r3 the device) also names the device to the D3D self-test (--any360_d3d_selftest).
+extern "C" void __imp__sub_888DBC78(PPCContext& __restrict ctx, uint8_t* base);
+extern "C" void sub_888DBC78(PPCContext& __restrict ctx, uint8_t* base) {
+  ::any360::host::rexglue::d3d::SawDevice(ctx, base, ctx.r3.u32);
+  ::any360::host::rexglue::xdk::KIND(SetIndices)(ctx, base, &__imp__sub_888DBC78);
+}
 ANY360_XDK_BIND_WITH(888EF190, D3dDirtyWords, splitsecond_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(888E4418, KIND(DrawVerticesUp))
 ANY360_XDK_BIND(888D8428, KIND(ResourceType))
@@ -51,3 +58,13 @@ ANY360_XDK_BIND(888D1B28, KIND(FormatBlock))
 ANY360_XDK_BIND(888D19C0, KIND(TextureDimensions))
 ANY360_D3D_BIND(888D8720, ResourceAddRefOrOriginal)
 ANY360_D3D_BIND(888D9838, ResourceReleaseOrOriginal)
+
+// The D3D self-test's cases (--any360_d3d_selftest): each function against the module's own code on generated inputs.
+namespace splitsecond_selftest {
+namespace xs = ::any360::host::rexglue::xdk::d3d_state;
+namespace cs = ::any360::host::rexglue::d3d::state;
+}  // namespace splitsecond_selftest
+ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_888D8720, state::ResourceRefCountCase<false>);
+ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_888D9838, state::ResourceRefCountCase<true>);
+ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_888E4418,
+                State<splitsecond_selftest::xs::DrawVerticesUp, splitsecond_selftest::cs::DrawUps>);
