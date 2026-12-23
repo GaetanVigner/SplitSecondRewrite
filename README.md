@@ -8,8 +8,8 @@
 **Split/Second on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's three code modules with ReXGlue v0.10.0: DEFAULT.XEX, a small loader, and two XEX DLLs it loads, SKIPPER.DLL and SPLITSECOND1.DLL (the game). It is the first title on Any360 whose code lives in DLL modules.
 
 <!-- title_readme:header end -->
-<!-- title_readme:badges begin 4043691e -->
-[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.808-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
+<!-- title_readme:badges begin 6e39b3db -->
+[![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.873-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/4097-split-second/)
 
 <!-- title_readme:badges end -->
 <!-- title_readme:screenshots begin 1db64154 -->
