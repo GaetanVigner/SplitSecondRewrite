@@ -71,20 +71,22 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-### XDK library functions on Any360's natives (Any360 0.1.1153, 2026-12-23)
+### XDK library functions on Any360's natives (Any360 0.1.1204, 2026-12-24)
 
 - Bound: the C runtime functions Any360 recognises in all three modules (`any360_bind_xdk_crt`: 17 in SPLITSECOND1.DLL,
-  7 in SKIPPER.DLL, 3 in the executable), and in SPLITSECOND1.DLL `_get_exp`, `_isnan`, `mbtowc`, `strchr`, `strrchr`,
-  `wcslen`, XAPI's `GetLastError` / `SetLastError`, 14 D3D runtime functions on the module's device layout
+  7 in SKIPPER.DLL, 3 in the executable), and in SPLITSECOND1.DLL `_get_exp`, `_isnan`, `strchr`, `strrchr`, `wcslen`,
+  XAPI's `GetLastError` / `SetLastError`, 13 D3D runtime functions on the module's device layout
   (`src/splitsecond1_xdk_natives.cpp`, `src/d3d_layout.h`), and both modules' D3D GPU wait step.
-- In-game check (`--any360_xdk_verify=true --any360_xdk_unchecked=true`, race route, 240 s, into the race):
-  114,000,000 calls checked against the functions' own code, **0 different**, no error line.
-- Not covered by that check: `mbtowc` (not called on this route), DrawVerticesUP (0x888E4418: declines while
-  verified, so its own code ran) and D3DResource_AddRef / Release (0x888D8720 / 0x888D9838: Any360's `ANY360_D3D_BIND`
-  handlers, outside the XDK check). Those three are proven instead by Any360's test of its natives against this
-  build's own code (235, 228 and 256 calls compared, 0 different).
-- Left out: SKIPPER.DLL's `atoi` (its strtol core is a build Any360 does not know yet), SetPredication, RingMakeSpace,
-  BlockUntilIdle (device fields not read yet in this title's layout), UpdateShaderControl (no handler of its own),
+- In-game check (`--any360_xdk_verify=true --any360_xdk_unchecked=true`, race route, 240 s, into the race, Any360
+  0.1.1204): 117,000,000 calls checked against the functions' own code, **0 different**, no error line.
+- D3DResource_AddRef / Release (0x888D8720 / 0x888D9838: Any360's `ANY360_D3D_BIND` handlers, outside the XDK check):
+  proven by Any360's test of its natives against this build's own code (235 and 228 calls, 0 different) and by the
+  in-game D3D self-test (`--any360_d3d_selftest=true`, the module's cases on a copy of its device): 3,000 calls each,
+  **0 different**, 4.09x and 3.54x the module's own code, nothing allocated.
+- Left out: SKIPPER.DLL's `atoi` (its strtol core is a build Any360 does not know yet), `mbtowc` (not called on the
+  route, so not checked in game), SetPredication, RingMakeSpace, BlockUntilIdle (device fields not read yet in this
+  title's layout), UpdateShaderControl (no handler of its own), DrawVerticesUP (0x888E4418: declines while verified,
+  and the D3D self-test's case does not fit this device yet; on branch `work/drawverticesup-selftest` until it does),
   D3D_LinkShaders (0x888EFE28: its arguments and its byte-8 test match Any360's native by reading, but neither the
   in-game check nor Any360's test covers it yet; unbound until proven against this build's code), the sampler min and
   mag filter setters (0x888D5878 / 0x888D5A20: proven only on Any360's next device layout).
