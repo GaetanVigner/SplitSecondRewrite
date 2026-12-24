@@ -57,3 +57,33 @@ ANY360_D3D_BIND(888D9838, ResourceReleaseOrOriginal)
 // The D3D self-test's cases (--any360_d3d_selftest): each function against the module's own code on generated inputs.
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_888D8720, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_888D9838, state::ResourceRefCountCase<true>);
+// One case for each bound D3D state function, so that each address is proven on its own.
+namespace splitsecond_selftest {
+namespace xs = ::any360::host::rexglue::xdk::d3d_state;
+namespace cs = ::any360::host::rexglue::d3d::state;
+namespace xf = ::any360::xdk::d3d_fields;
+}  // namespace splitsecond_selftest
+ANY360_D3D_CASE(blend_enable, "D3DDevice_SetRenderState_BlendEnable", __imp__sub_888D4070,
+                State<splitsecond_selftest::xs::BlendEnable, splitsecond_selftest::cs::Blend>);
+ANY360_D3D_CASE(separate_alpha_blend, "D3DDevice_SetRenderState_SeparateAlphaBlendEnable", __imp__sub_888D4400,
+                State<splitsecond_selftest::xs::SeparateAlphaBlend, splitsecond_selftest::cs::Blend>);
+ANY360_D3D_CASE(viewport_enable, "D3DDevice_SetRenderState_ViewportEnable", __imp__sub_888D5208,
+                State<splitsecond_selftest::xs::ViewportEnable, splitsecond_selftest::cs::ViewportEnable>);
+ANY360_D3D_CASE(primitive_reset_index, "D3DDevice_SetRenderState_PrimitiveResetIndex", __imp__sub_888D55C8,
+                State<splitsecond_selftest::xs::Field<splitsecond_selftest::xf::kPrimitiveResetIndex>,
+                      splitsecond_selftest::cs::FieldInputs<splitsecond_selftest::xf::kPrimitiveResetIndex>>);
+ANY360_D3D_CASE(hiz_control_byte1, "D3D_SetHiZControlByte1", __imp__sub_888D5828,
+                State<splitsecond_selftest::xs::Field<splitsecond_selftest::xf::kHiZControlByte1>,
+                      splitsecond_selftest::cs::FieldInputs<splitsecond_selftest::xf::kHiZControlByte1>>);
+ANY360_D3D_CASE(set_indices, "D3DDevice_SetIndices", __imp__sub_888DBC78,
+                State<splitsecond_selftest::xs::SetIndices, splitsecond_selftest::cs::RenderStateFields>);
+// The dirty words' upload with the cursor at the layout's command_cursor (48).
+ANY360_D3D_CASE(dirty_words, "D3D dirty words", __imp__sub_888EF190, DirtyUpload<48, true>);
+ANY360_D3D_CASE(resource_type, "D3DResource_GetType", __imp__sub_888D8428,
+                State<splitsecond_selftest::xs::ResourceType, splitsecond_selftest::cs::ResourceTypes>);
+ANY360_D3D_CASE(vertex_buffer_unlock, "D3DVertexBuffer_Unlock", __imp__sub_888D88C8,
+                State<splitsecond_selftest::xs::VertexBufferUnlock, splitsecond_selftest::cs::VertexBufferUnlocks>);
+ANY360_D3D_CASE(format_block, "D3D format block", __imp__sub_888D1B28,
+                State<splitsecond_selftest::xs::FormatBlock, splitsecond_selftest::cs::FormatBlocks>);
+ANY360_D3D_CASE(texture_dimensions, "D3D texture dimensions", __imp__sub_888D19C0,
+                State<splitsecond_selftest::xs::TextureDimensions, splitsecond_selftest::cs::TextureDimensionInputs>);
