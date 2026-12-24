@@ -1,9 +1,9 @@
-﻿<!-- title_readme:icon begin c6a703a2 -->
+<!-- title_readme:icon begin c6a703a2 -->
 <img src="docs/icon.png" alt="Split/Second icon" width="128" height="128" align="right"/>
 
 <!-- title_readme:icon end -->
 <!-- title_readme:header begin 21ac2e1c -->
-# Split/Second (Xbox 360) â€” native PC recompilation (static recomp) on Any360
+# Split/Second (Xbox 360) — native PC recompilation (static recomp) on Any360
 
 **Split/Second on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's three code modules with ReXGlue v0.10.0: DEFAULT.XEX, a small loader, and two XEX DLLs it loads, SKIPPER.DLL and SPLITSECOND1.DLL (the game). It is the first title on Any360 whose code lives in DLL modules.
 
@@ -18,8 +18,8 @@
 ## Screenshots
 
 <p align="center">
-<img src="docs/screenshots/race-briefing-any360.jpg" width="49%" alt="Split/Second Xbox 360 recompiled PC screenshot â€“ race briefing"/>
-<img src="docs/screenshots/car-select-any360.jpg" width="49%" alt="Split/Second Xbox 360 recompiled PC screenshot â€“ car select"/>
+<img src="docs/screenshots/race-briefing-any360.jpg" width="49%" alt="Split/Second Xbox 360 recompiled PC screenshot – race briefing"/>
+<img src="docs/screenshots/car-select-any360.jpg" width="49%" alt="Split/Second Xbox 360 recompiled PC screenshot – car select"/>
 </p>
 
 Drawn by Any360's Vulkan renderer from our own runs of the recompiled game.
