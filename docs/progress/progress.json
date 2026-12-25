@@ -1,39 +1,41 @@
 {
  "title": "Split/Second",
- "date": "2026-12-14",
- "any360": "0.1.808 (846d19f5)",
+ "date": "2026-12-25",
+ "any360": "0.1.1391 (20f18942)",
  "system_calls": {
   "total": 245,
-  "any360": 21,
-  "ready": 224,
+  "any360": 232,
+  "opt-in": 0,
+  "ready": 0,
+  "unbound": 11,
   "runtime": 0,
-  "stub": 0,
+  "stub": 2,
   "missing": 0
  },
  "gpu_units": {
-  "total": 285,
+  "total": 286,
   "native": 285,
   "bound": true
  },
  "functions": {
   "total": 62308,
-  "native": 0,
+  "native": 20,
   "verified": 0,
-  "library": 954,
-  "middleware": 0,
-  "recompiled": 61354
+  "library": 9257,
+  "middleware": 10061,
+  "recompiled": 42970
  },
  "game_functions": {
-  "total": 61354,
+  "total": 42970,
   "native": 0,
   "verified": 0
  },
  "instructions": {
   "total": 3481403,
-  "native": 0,
+  "native": 405,
   "verified": 0,
-  "library": 49120,
-  "middleware": 0,
-  "recompiled": 3432283
+  "library": 833938,
+  "middleware": 638316,
+  "recompiled": 2008744
  }
 }

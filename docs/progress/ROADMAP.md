@@ -1,82 +1,37 @@
 # Split/Second: roadmap
 
-Generated on 2026-12-14 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-21 of 245 imports run on `any360::sys`; 224 do not yet.
+232 of 245 imports run on `any360::sys`; 13 do not yet.
 
-| Group | Calls to switch | Of which Any360 already has | Missing in Any360 |
-|---|---|---|---|
-| stateless | 38 | 38 | 0 |
-| files | 13 | 13 | 0 |
-| objects | 21 | 21 | 0 |
-| threads | 32 | 32 | 0 |
-| memory | 17 | 17 | 0 |
-| xam | 89 | 89 | 0 |
-| input | 7 | 7 | 0 |
-| audio | 7 | 7 | 0 |
+| Group | Calls to switch | Opt-in | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|---|
+| xam | 2 | 0 | 0 | 0 | 2 |
+| video | 11 | 0 | 0 | 11 | 0 |
 
-<details><summary>stateless: 38 calls</summary>
+<details><summary>xam: 2 calls</summary>
 
-`DbgBreakPoint` `DbgPrint` `ExGetXConfigSetting` `KeBugCheck` `KeBugCheckEx` `KeEnableFpuExceptions` `RtlCaptureContext` `RtlCompareMemoryUlong` `RtlFillMemoryUlong` `RtlImageXexHeaderField` `RtlInitAnsiString` `RtlMultiByteToUnicodeN` `RtlNtStatusToDosError` `RtlRaiseException` `RtlTimeFieldsToTime` `RtlTimeToTimeFields` `RtlUnicodeToMultiByteN` `RtlUnwind` `XGetAVPack` `XGetGameRegion` `XGetLanguage` `XamGetExecutionId` `XamGetSystemVersion` `XamVoiceClose` `XamVoiceCreate` `XamVoiceHeadsetPresent` `XamVoiceSubmitPacket` `XeCryptBnQwBeSigVerify` `XeCryptRotSumSha` `XeCryptSha` `XeKeysGetKey` `__C_specific_handler` `_snwprintf` `_vscwprintf` `_vsnprintf` `sprintf` `swprintf` `vswprintf`
+`NetDll_XNetRegisterKey` (stub) `NetDll_XNetUnregisterKey` (stub)
 
 </details>
 
-<details><summary>files: 13 calls</summary>
+<details><summary>video: 11 calls</summary>
 
-`NtCreateFile` `NtFlushBuffersFile` `NtOpenFile` `NtQueryDirectoryFile` `NtQueryFullAttributesFile` `NtQueryInformationFile` `NtQueryVolumeInformationFile` `NtReadFile` `NtReadFileScatter` `NtSetInformationFile` `NtWriteFile` `ObCreateSymbolicLink` `ObDeleteSymbolicLink`
-
-</details>
-
-<details><summary>objects: 21 calls</summary>
-
-`KeResetEvent` `KeSetEvent` `KeWaitForMultipleObjects` `KeWaitForSingleObject` `NtCancelTimer` `NtClearEvent` `NtClose` `NtCreateEvent` `NtCreateMutant` `NtCreateSemaphore` `NtCreateTimer` `NtDuplicateObject` `NtReleaseMutant` `NtReleaseSemaphore` `NtSetEvent` `NtSetTimerEx` `NtWaitForMultipleObjectsEx` `NtWaitForSingleObjectEx` `ObDereferenceObject` `ObReferenceObject` `ObReferenceObjectByHandle`
-
-</details>
-
-<details><summary>threads: 32 calls</summary>
-
-`ExCreateThread` `ExTerminateThread` `HalReturnToFirmware` `KeAcquireSpinLockAtRaisedIrql` `KeDelayExecutionThread` `KeEnterCriticalRegion` `KeGetCurrentProcessType` `KeInitializeApc` `KeInitializeDpc` `KeInsertQueueApc` `KeLeaveCriticalRegion` `KeQueryBasePriorityThread` `KeQueryPerformanceFrequency` `KeQuerySystemTime` `KeReleaseSpinLockFromRaisedIrql` `KeSetAffinityThread` `KeSetBasePriorityThread` `KeTlsAlloc` `KeTlsFree` `KeTlsGetValue` `KeTlsSetValue` `KfAcquireSpinLock` `KfReleaseSpinLock` `KiApcNormalRoutineNop` `NtResumeThread` `NtSuspendThread` `NtYieldExecution` `RtlEnterCriticalSection` `RtlInitializeCriticalSection` `RtlInitializeCriticalSectionAndSpinCount` `RtlLeaveCriticalSection` `RtlTryEnterCriticalSection`
-
-</details>
-
-<details><summary>memory: 17 calls</summary>
-
-`ExAllocatePoolWithTag` `ExFreePool` `KeLockL2` `KeUnlockL2` `MmAllocatePhysicalMemoryEx` `MmFreePhysicalMemory` `MmGetPhysicalAddress` `MmMapIoSpace` `MmQueryAddressProtect` `MmQueryAllocationSize` `MmQueryStatistics` `MmSetAddressProtect` `NtAllocateVirtualMemory` `NtFreeVirtualMemory` `NtQueryVirtualMemory` `XamAlloc` `XamFree`
-
-</details>
-
-<details><summary>xam: 89 calls</summary>
-
-`ExRegisterTitleTerminateNotification` `NetDll_WSACleanup` `NetDll_WSACloseEvent` `NetDll_WSACreateEvent` `NetDll_WSAGetLastError` `NetDll_WSAGetOverlappedResult` `NetDll_WSARecvFrom` `NetDll_WSAResetEvent` `NetDll_WSASendTo` `NetDll_WSAStartup` `NetDll_WSAWaitForMultipleEvents` `NetDll_XNetCleanup` `NetDll_XNetCreateKey` `NetDll_XNetDnsLookup` `NetDll_XNetDnsRelease` `NetDll_XNetGetEthernetLinkStatus` `NetDll_XNetGetTitleXnAddr` `NetDll_XNetQosListen` `NetDll_XNetQosLookup` `NetDll_XNetQosRelease` `NetDll_XNetRegisterKey` `NetDll_XNetSetSystemLinkPort` `NetDll_XNetStartup` `NetDll_XNetUnregisterKey` `NetDll_XNetXnAddrToInAddr` `NetDll___WSAFDIsSet` `NetDll_accept` `NetDll_bind` `NetDll_closesocket` `NetDll_connect` `NetDll_getsockname` `NetDll_inet_addr` `NetDll_ioctlsocket` `NetDll_listen` `NetDll_recv` `NetDll_recvfrom` `NetDll_select` `NetDll_send` `NetDll_sendto` `NetDll_setsockopt` `NetDll_shutdown` `NetDll_socket` `XMsgCancelIORequest` `XMsgCompleteIORequest` `XMsgInProcessCall` `XMsgStartIORequest` `XMsgStartIORequestEx` `XNotifyGetNext` `XNotifyPositionUI` `XamContentClose` `XamContentCreateEnumerator` `XamContentCreateEx` `XamContentDelete` `XamContentGetCreator` `XamContentGetDeviceData` `XamEnumerate` `XamGetOverlappedResult` `XamGetPrivateEnumStructureFromHandle` `XamLoaderTerminateTitle` `XamNotifyCreateListener` `XamSessionCreateHandle` `XamSessionRefObjByHandle` `XamShowAchievementsUI` `XamShowDeviceSelectorUI` `XamShowFriendRequestUI` `XamShowFriendsUI` `XamShowGameInviteUI` `XamShowGamerCardUIForXUID` `XamShowKeyboardUI` `XamShowMarketplaceUI` `XamShowMessageBoxUIEx` `XamShowPlayerReviewUI` `XamShowSigninUI` `XamTaskSchedule` `XamUserAreUsersFriends` `XamUserCheckPrivilege` `XamUserCreateAchievementEnumerator` `XamUserCreateStatsEnumerator` `XamUserGetName` `XamUserGetSigninInfo` `XamUserGetSigninState` `XamUserGetXUID` `XamUserReadProfileSettings` `XexCheckExecutablePrivilege` `XexGetModuleHandle` `XexGetModuleSection` `XexGetProcedureAddress` `XexLoadImage` `XexUnloadImage`
-
-</details>
-
-<details><summary>input: 7 calls</summary>
-
-`MicDeviceRequest` `RmcDeviceRequest` `XamInputGetCapabilities` `XamInputGetKeystrokeEx` `XamInputGetState` `XamInputSetState` `XamUserGetDeviceContext`
-
-</details>
-
-<details><summary>audio: 7 calls</summary>
-
-`XAudioGetSpeakerConfig` `XAudioGetVoiceCategoryVolume` `XAudioRegisterRenderDriverClient` `XAudioSubmitRenderDriverFrame` `XAudioUnregisterRenderDriverClient` `XMACreateContext` `XMAReleaseContext`
+`VdEnableDisableClockGating` (unbound) `VdGetCurrentDisplayGamma` (unbound) `VdGetCurrentDisplayInformation` (unbound) `VdIsHSIOTrainingSucceeded` (unbound) `VdPersistDisplay` (unbound) `VdQueryVideoFlags` (unbound) `VdQueryVideoMode` (unbound) `VdRetrainEDRAM` (unbound) `VdRetrainEDRAMWorker` (unbound) `VdSetDisplayMode` (unbound) `XGetVideoMode` (unbound)
 
 </details>
 
 ## 2. Graphics on any360::gfx
 
-The title draws through `any360::gfx`: opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07).
+The title draws through `any360::gfx`: by default (`--any360_gpu=false` for ReXGlue's GPU); menus and the first race drawn through `any360::gfx` (Any360 0.1.1391: the recorded race route, 240 s, into the race).
 
-Still to do: make it the default renderer (today ReXGlue's Xenos emulation is), then drop the emulated GPU from the build.
-
-- memexport: about 130 exports a frame, each one flushed and waited for (about 130 GPU idles a frame); the generic fix (exports of a batch together, read back at its end, kept in video memory for later draws) is in progress, measured on bench v2 exports-stream
-
-GPU features `any360::gfx` does not handle yet (0 of 285; none stops this title today, each is one a title may need):
+GPU features `any360::gfx` does not handle yet (1 of 286; none stops this title today, each is one a title may need):
 
 | Family | Features |
 |---|---|
+| texture formats | k_1_REVERSE |
 
 ## 3. Any360 as the host
 
@@ -97,29 +52,44 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
-| XDK D3D runtime (SPLITSECOND1.DLL) | 600 | 30,681 | 0 | 0 | 600 |
-| C runtime (SPLITSECOND1.DLL) | 354 | 18,439 | 0 | 0 | 354 |
+| XDK D3DX and XGraphics (shader compiler) | 4,308 | 514,681 | 0 | 0 | 4,308 |
+| XDK audio (XAudio, XMA) | 1,831 | 121,813 | 0 | 0 | 1,831 |
+| XDK D3D runtime | 1,231 | 69,792 | 13 | 0 | 1,218 |
+| C runtime (CRT) | 861 | 54,794 | 5 | 0 | 856 |
+| libpng 1.2.35 | 307 | 21,867 | 0 | 0 | 307 |
+| XAPI (Win32 layer over the kernel and XAM) | 373 | 20,434 | 2 | 0 | 371 |
+| XDK Xbox Live and voice (XOnline, XHV) | 257 | 16,586 | 0 | 0 | 257 |
+| zlib 1.2.3 | 109 | 14,376 | 0 | 0 | 109 |
+
+Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
+
+| Middleware | Functions | Instructions |
+|---|---|---|
+| Havok Physics 5.5.0 | 4,515 | 291,769 |
+| FMOD Ex 4.28.00 | 2,541 | 211,387 |
+| Quazal Net-Z | 2,873 | 119,242 |
+| Bink video | 132 | 15,918 |
 
 ## 5. Game code as portable C++
 
-61,354 of 61,354 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+42,970 of 42,970 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
-| SPLITSECOND1.DLL (the game) | 56,728 | 3,175,119 | 0 | 0 |
-| SKIPPER.DLL | 4,430 | 248,271 | 0 | 0 |
-| DEFAULT.XEX (the loader) | 196 | 8,893 | 0 | 0 |
+| SPLITSECOND1.DLL (the game) | 40,323 | 1,881,342 | 0 | 0 |
+| SKIPPER.DLL | 2,616 | 126,050 | 0 | 0 |
+| DEFAULT.XEX (the loader) | 31 | 1,352 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 
 ## 6. This title
 
-- Retest the race on the Any360 release with the memexport fix; then a 5-launch FPS baseline (average, median, 1%/10% lows).
-- Any360: load XAM through the module loader so `--any360_sys_groups` can include `xam` for a title made of DLL modules.
-- Bind the system calls (`--any360_sys_groups`) group by group once the race runs at speed.
+- Pad prompts on Any360's glyph sets: the button bitmaps of the CommonUI texture pack (docs/GLYPHS.md in the port), named by a trace launch, then the adapter behind a switch.
+- The FPS targets (render scale x2, MSAA 4x, 1% lows): a 2+2 A/B per change on one GPU, the full both-GPU bench after the batch.
+- Bind the 11 video calls any360::sys has once Any360's opt-in binding include (F95) lands.
 
 ## Known problems
 
-- A hang once while loading a race on Any360 0.1.572 (command processor waiting on a memory fence, game threads spinning); not reproduced since.
+- The capped verify run sat near 63 FPS in the race: whether the game has its own frame limiter is checked by the first uncapped bench.
 - Runtime fix pending upstream (patch in the Crackdown repo): the 0x90000000-0x9FFFFFFF xex range gets its own backing pages and a module's function table is allocated in the heap that owns its address (SKIPPER.DLL at 0x98000000 and SPLITSECOND1.DLL at 0x88000000 no longer overlap; DEFAULT.XEX at 0x92000000 starts).
 - Runtime fix pending upstream: re-initializing the GPU ring buffer (the loader module shuts its D3D down, the game module starts its own) resets the write pointer too; before, the command processor ran the new empty ring up to the old write pointer.
