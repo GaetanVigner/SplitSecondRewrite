@@ -100,6 +100,18 @@ Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every syste
   in-game check nor Any360's test covers it yet; unbound until proven against this build's code), the sampler min and
   mag filter setters (0x888D5878 / 0x888D5A20: proven only on Any360's next device layout).
 
+### What still runs on ReXGlue (offline audit, 2026-12-25, port dc5ebf6 against Any360 671eb481)
+
+- Every system call group is on `any360::sys` (`SetDefaultSystemGroups("all")`), controller input included, with
+  Any360's own input lock (the port's lock was removed in dc5ebf6).
+- 234 of the three modules' 245 named imports are bound to Any360. The other 11 exist in `any360::sys` but no binding
+  include binds them yet (Any360's fn-handler item F95), so the reference runtime still answers them:
+  VdEnableDisableClockGating, VdGetCurrentDisplayGamma, VdGetCurrentDisplayInformation, VdIsHSIOTrainingSucceeded,
+  VdPersistDisplay, VdQueryVideoFlags, VdQueryVideoMode, VdRetrainEDRAM, VdRetrainEDRAMWorker, VdSetDisplayMode
+  (SKIPPER.DLL and SPLITSECOND1.DLL) and XGetVideoMode (SPLITSECOND1.DLL). No import is missing from Any360.
+- Button prompts: still the game's own art, not on Any360's glyphs yet (study in progress).
+- By design: the runtime's base (the recompiled code's context and memory, startup, logging, settings).
+
 <!-- title_readme:stages begin df8d89a1 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
