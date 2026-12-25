@@ -65,12 +65,12 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 
 | | Where it stands |
 |---|---|
-| **System calls** | 21 of 245 on `any360::sys`, 224 more ready in Any360 (opt-in) |
-| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 285 Xbox 360 GPU features (opt-in) |
+| **System calls** | 232 of 245 on `any360::sys`, 11 more in Any360 but not bound yet (ReXGlue answers them), 2 stubs |
+| **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 61,354 functions rewritten in C++ (0%) |
+| **Game code** | 0 of 42,970 functions rewritten in C++ (0%) |
 
-Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-25, built and tested with Any360 0.1.1391 (20f18942). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ### XDK library functions on Any360's natives (Any360 0.1.1391, 2026-12-25)
@@ -112,21 +112,21 @@ Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every syste
 - Button prompts: still the game's own art, not on Any360's glyphs yet (study in progress).
 - By design: the runtime's base (the recompiled code's context and memory, startup, logging, settings).
 
-<!-- title_readme:stages begin df8d89a1 -->
+<!-- title_readme:stages begin a20ba983 -->
 The game's PowerPC executable is translated ahead of time into C++ ([ReXGlue](https://github.com/rexglue/rexglue-sdk)) and compiled for the PC, so the game's own code runs directly on the processor. Under it, something has to stand in for the console: its system calls, its GPU, the libraries the game was linked with. In a recompilation port that is an emulation layer. Here it is replaced piece by piece by native code, and the game's own functions are then rewritten in C++, each proven against the original, until the result is an ordinary portable program.
 
 | Step | What runs under the game | State here |
 |---|---|---|
 | Recompiled | ReXGlue's runtime: emulated kernel, emulated GPU | the three modules fully translated, each into its own folder of `generated/` (branch targets the analyzer misses are declared in [config/](config/)) |
-| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | not bound yet: `--any360_sys_groups=none`; the DLL modules' imports are forwarded to the executable's (Any360 0.1.569, module import forwarding), XAM module loading is next |
-| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | opt-in: `--any360_gpu=true`; menus clean, a race reached and drawn clean on Any360 0.1.576 (592aa81), at 1.0-1.3 FPS in the race on 6 quiet cores (2026-12-07) |
+| System calls | `any360::sys`, native implementations of the Xbox 360 system calls | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); the DLL modules' imports are forwarded to the executable's; the controller calls under Any360's input lock |
+| Graphics | `any360::gfx`, a Vulkan renderer fed by the game's own draw commands | by default (`--any360_gpu=false` for ReXGlue's GPU); menus and the first race drawn through `any360::gfx` (Any360 0.1.1391: the recorded race route, 240 s, into the race) |
 | Library functions | `any360::xdk`, host versions of the XDK functions linked into the game | not started: 24 XDK and C runtime functions found by their instructions (the D3D runtime and the CRT are linked twice, once in each DLL) |
 | Game code | C++ rewritten function by function, checked against the recompiled original | not started (the count is in the table above) |
 
 Every system call, module and function, and what is missing in order: [docs/progress/PROGRESS.md](docs/progress/PROGRESS.md), [docs/progress/ROADMAP.md](docs/progress/ROADMAP.md).
 
 <!-- title_readme:stages end -->
-<!-- title_readme:built-on begin 27a18ac7 -->
+<!-- title_readme:built-on begin 454c019c -->
 ## Built on
 
 - **[Any360](https://github.com/GaetanVigner/Any360)**, the runtime: a system layer, a Vulkan renderer and a library of native functions written once for every Xbox 360 game, with the tools that measure how much of a game runs on them. A game is a test bench for it, not its target: what one game needed is there for the next.
@@ -144,6 +144,11 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 - [Mirror's Edge](https://github.com/GaetanVigner/MirrorsEdgeRewrite)
 - [WWE SmackDown vs. Raw 2009](https://github.com/GaetanVigner/SvR2009Rewrite)
 - [Split/Second](https://github.com/GaetanVigner/SplitSecondRewrite) (this repository)
+- [Far Cry 3](https://github.com/GaetanVigner/FarCry3Rewrite)
+- [Forza Motorsport 2](https://github.com/GaetanVigner/Forza2Rewrite)
+- [Fable II](https://github.com/GaetanVigner/Fable2Rewrite)
+- [Grand Theft Auto IV](https://github.com/GaetanVigner/GTA4Rewrite)
+- [Burnout Paradise](https://github.com/GaetanVigner/BurnoutParadiseRewrite)
 
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
