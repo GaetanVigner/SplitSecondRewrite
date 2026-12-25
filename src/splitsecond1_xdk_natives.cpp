@@ -58,6 +58,7 @@ ANY360_D3D_BIND(888D9838, ResourceReleaseOrOriginal)
 // D3D_LinkShaders in this build's form: arguments from r3, the vertex part's no-link byte at +8, counts at +20, outputs
 // from word 9.
 ANY360_D3D_BIND(888EFE28, LinkShadersWith<3, 8, 20, 9>)
+ANY360_XDK_BIND(888E4418, KIND(DrawVerticesUp))
 
 // The D3D self-test's cases (--any360_d3d_selftest): each function against the module's own code on generated inputs.
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_888D8720, state::ResourceRefCountCase<false>);
@@ -93,3 +94,5 @@ ANY360_D3D_CASE(format_block, "D3D format block", __imp__sub_888D1B28,
 ANY360_D3D_CASE(texture_dimensions, "D3D texture dimensions", __imp__sub_888D19C0,
                 State<splitsecond_selftest::xs::TextureDimensions, splitsecond_selftest::cs::TextureDimensionInputs>);
 ANY360_D3D_CASE(shader_link, "D3D_LinkShaders", __imp__sub_888EFE28, state::ShaderLinkWith<3, 8, 20, 9>);
+ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_888E4418,
+                State<splitsecond_selftest::xs::DrawVerticesUp, splitsecond_selftest::cs::DrawUps>);
