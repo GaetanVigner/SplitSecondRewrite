@@ -16,7 +16,6 @@ set(SPLITSECOND_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
-    src/input_lock.cpp
 )
 
 if(WIN32)
