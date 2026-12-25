@@ -8,7 +8,7 @@
 **Split/Second on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. Unlike an Xbox 360 decompilation, the original game code runs from the first day. It starts from a recompilation of the game's three code modules with ReXGlue v0.10.0: DEFAULT.XEX, a small loader, and two XEX DLLs it loads, SKIPPER.DLL and SPLITSECOND1.DLL (the game). It is the first title on Any360 whose code lives in DLL modules.
 
 <!-- title_readme:header end -->
-**Status: Alpha.** Boots through the menus into the first race on Windows and the race plays (Any360 0.1.1204: a 240 s run of the recorded race route, no crash; the in-game check of the bound XDK library functions, 117 million calls, 0 different on the verify route, though 31 addresses under shared counts wait for per-address counts; the D3D self-test of AddRef and Release, 0 different). Known issue: races were slow at the last benchmark (median 26 FPS, uncapped, Any360 0.1.728; a newer one is pending). Natives not bound or not proven yet are listed in Any360's `docs/NATIVES_TRACKING.md`.
+**Status: Alpha.** Boots through the menus into the first race on Windows and the race plays (Any360 0.1.1391, 2026-12-25: a 240 s run of the recorded race route, no crash; the in-game check of the bound XDK library functions, counted per address, 0 different, with 10 bound addresses the route never calls; the D3D self-test, 13 cases, 0 different). Known issue: races were slow at the last benchmark (median 26 FPS, uncapped, Any360 0.1.728; a newer one is pending). Natives not bound or not proven yet are listed in Any360's `docs/NATIVES_TRACKING.md`.
 
 <!-- title_readme:badges begin 6e39b3db -->
 [![Latest release](https://img.shields.io/github/v/release/GaetanVigner/SplitSecondRewrite?label=release)](https://github.com/GaetanVigner/SplitSecondRewrite/releases/latest) [![Any360](https://img.shields.io/badge/Any360-0.1.873-blue)](https://github.com/GaetanVigner/Any360) ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey) [![Listed on PlayPorted](https://playported.com/badge.svg)](https://playported.com/ports/4097-split-second/)
@@ -73,23 +73,25 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 Updated 2026-12-14, built and tested with Any360 0.1.808 (846d19f5). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
-### XDK library functions on Any360's natives (Any360 0.1.1204, 2026-12-24)
+### XDK library functions on Any360's natives (Any360 0.1.1391, 2026-12-25)
 
 - Bound: the C runtime functions Any360 recognises in all three modules (`any360_bind_xdk_crt`: 17 in SPLITSECOND1.DLL,
   7 in SKIPPER.DLL, 3 in the executable), and in SPLITSECOND1.DLL `_get_exp`, `_isnan`, `strchr`, `strrchr`, `wcslen`,
   XAPI's `GetLastError` / `SetLastError`, 13 D3D runtime functions on the module's device layout
-  (`src/splitsecond1_xdk_natives.cpp`, `src/d3d_layout.h`), and both modules' D3D GPU wait step.
+  (`src/splitsecond1_xdk_natives.cpp`; the device layout is written at build time from Any360's
+  `titles/splitsecond/d3d_layout.json`), and both modules' D3D GPU wait step.
 - In-game check (`--any360_xdk_verify=true --any360_xdk_unchecked=true`, race route, 240 s, into the race, Any360
-  0.1.1204): 117,000,000 calls checked against the functions' own code, **0 different** on the verify route, no error line.
-  The check counts calls by function, not by address: 31 bound addresses share a count with others (memcpy, memset,
-  memmove, `_stricmp`, `exp`, u64-to-double, the character classes, strtol, and the D3D blend, render state and state
-  field functions), so they wait for per-address counts before they count as proven; `strlen_words` was not called.
-  Each has a row in Any360's `docs/NATIVES_TRACKING.md`.
-- D3DResource_AddRef / Release (0x888D8720 / 0x888D9838: Any360's `ANY360_D3D_BIND` handlers, outside the XDK check):
-  proven by Any360's test of its natives against this build's own code (235 and 228 calls, 0 different) and by the
-  in-game D3D self-test (`--any360_d3d_selftest=true`, the module's cases on a copy of its device): 3,000 calls each,
-  **0 different**, 4.09x and 3.54x the module's own code, nothing allocated.
-- SKIPPER.DLL's `atoi` (0x980C79D0) is bound as a strtol entry, unproven like the other strtol addresses.
+  0.1.1391, 2026-12-25), counted per bound address: **0 different** at every address the route calls, among them memcpy
+  (38 M calls at 0x888BC0D0), memset, memmove, `_stricmp`, `exp`, u64-to-double, four character classes, three strtol
+  entries, the D3D blend and state-field setters, and the D3D dirty words (21 M calls, after their 0.1.1391 change).
+  Not called on the route, so still unproven: SKIPPER.DLL's `atoi` (0x980C79D0), `_stricmp` (0x980C9AA0), `exp`
+  (0x980C8898), two character classes and two strtol addresses, plus one character class (0x888C0840) and two strtol
+  addresses (0x88C7AEA8, 0x888BFB10) in SPLITSECOND1.DLL, and `strlen_words`. Each has a row in Any360's
+  `docs/NATIVES_TRACKING.md`; the proofs are in its `db/native_proofs.json` (0.1.1415).
+- D3D self-test (`--any360_d3d_selftest=true`, the module's cases on a copy of its device, Any360 0.1.1391): 13 cases,
+  3,000 calls each, 0 declined, **0 different**, nothing allocated: AddRef 3.99x and Release 2.62x the module's own
+  code, the dirty words 4.93x, VertexBuffer Unlock 6.96x, format block 1.99x, texture dimensions 1.20x, GetType 1.25x,
+  the two blend setters 1.75x, and ViewportEnable, PrimitiveResetIndex, HiZ control byte 1 and SetIndices at 1.00x.
 - Left out: `mbtowc` (not called on the
   route, so not checked in game), SetPredication, RingMakeSpace, BlockUntilIdle (device fields not read yet in this
   title's layout), UpdateShaderControl (no handler of its own), DrawVerticesUP (0x888E4418: declines while verified,
