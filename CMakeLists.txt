@@ -45,9 +45,10 @@ any360_bind_xdk_crt(splitsecond_splitsecond1 "${CMAKE_CURRENT_SOURCE_DIR}/genera
 # on Any360's native: it sleeps until the GPU moves on instead of spinning (--any360_d3d_wait_sleep).
 any360_bind_d3d_gpu_wait(splitsecond_splitsecond1 "${CMAKE_CURRENT_SOURCE_DIR}/generated/splitsecond1" MODULE)
 any360_bind_d3d_gpu_wait(splitsecond_skipper "${CMAKE_CURRENT_SOURCE_DIR}/generated/skipper" MODULE)
-# The game module's other XDK library functions and its D3D device layout (src/d3d_layout.h, Any360's
-# tools/d3d_layout_header.py).
+# The game module's other XDK library functions, and its D3D device layout, which the build writes from Any360's
+# titles/splitsecond/d3d_layout.json (tools/d3d_layout_header.py).
 target_sources(splitsecond_splitsecond1 PRIVATE src/splitsecond1_xdk_natives.cpp)
+any360_d3d_layout(splitsecond_splitsecond1 splitsecond "${CMAKE_CURRENT_SOURCE_DIR}/generated/splitsecond1")
 set_source_files_properties(src/splitsecond1_xdk_natives.cpp TARGET_DIRECTORY splitsecond_splitsecond1
                             PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
 

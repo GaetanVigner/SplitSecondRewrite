@@ -14,8 +14,8 @@
 #define GUEST(address) extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base);
 GUEST(888D92D0)
 
-// The module's D3D device layout (src/d3d_layout.h, from Any360's titles/splitsecond/d3d_layout.json) and the function
-// D3DResource_Release calls on a resource whose count reached 0.
+// The module's D3D device layout (d3d_layout.h, written by the build from Any360's titles/splitsecond/d3d_layout.json)
+// and the function D3DResource_Release calls on a resource whose count reached 0.
 [[maybe_unused]] static const bool kModuleD3d = [] {
   namespace xdk = ::any360::host::rexglue::xdk;
   xdk::SetD3dLayout(splitsecond_d3d::kLayout);
