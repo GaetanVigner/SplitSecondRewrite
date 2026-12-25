@@ -46,6 +46,7 @@ extern "C" void sub_888DBC78(PPCContext& __restrict ctx, uint8_t* base) {
   ::any360::host::rexglue::d3d::SawDevice(ctx, base, ctx.r3.u32);
   ::any360::host::rexglue::xdk::KIND(SetIndices)(ctx, base, &__imp__sub_888DBC78);
 }
+ANY360_XDK_BOUND(888DBC78, KIND(SetIndices))
 ANY360_XDK_BIND_WITH(888EF190, D3dDirtyWords, splitsecond_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(888D8428, KIND(ResourceType))
 ANY360_XDK_BIND(888D88C8, KIND(VertexBufferUnlock))
