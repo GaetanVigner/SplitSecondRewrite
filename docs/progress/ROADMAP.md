@@ -55,11 +55,12 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | XDK D3DX and XGraphics (shader compiler) | 4,308 | 514,681 | 0 | 0 | 4,308 |
 | XDK audio (XAudio, XMA) | 1,831 | 121,813 | 0 | 0 | 1,831 |
 | XDK D3D runtime | 1,231 | 69,792 | 13 | 0 | 1,218 |
-| C runtime (CRT) | 861 | 54,794 | 5 | 0 | 856 |
+| C runtime (CRT) | 861 | 54,794 | 6 | 0 | 855 |
 | libpng 1.2.35 | 307 | 21,867 | 0 | 0 | 307 |
 | XAPI (Win32 layer over the kernel and XAM) | 373 | 20,434 | 2 | 0 | 371 |
 | XDK Xbox Live and voice (XOnline, XHV) | 257 | 16,586 | 0 | 0 | 257 |
 | zlib 1.2.3 | 109 | 14,376 | 0 | 0 | 109 |
+| library functions among the game code | 6 | 669 | 0 | 0 | 6 |
 
 Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
 
@@ -72,13 +73,13 @@ Third-party middleware the game links (physics, AI, scripting, video and the lik
 
 ## 5. Game code as portable C++
 
-42,970 of 42,970 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+42,964 of 42,964 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
 | SPLITSECOND1.DLL (the game) | 40,323 | 1,881,342 | 0 | 0 |
-| SKIPPER.DLL | 2,616 | 126,050 | 0 | 0 |
-| DEFAULT.XEX (the loader) | 31 | 1,352 | 0 | 0 |
+| SKIPPER.DLL | 2,611 | 125,870 | 0 | 0 |
+| DEFAULT.XEX (the loader) | 30 | 863 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
 

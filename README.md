@@ -68,7 +68,7 @@ Frame rate uncapped, the same route every launch (recorded controller replay fro
 | **System calls** | 232 of 245 on `any360::sys`, 11 more in Any360 but not bound yet (ReXGlue answers them), 2 stubs |
 | **Graphics** | `any360::gfx`, a Vulkan renderer handling 285 of 286 Xbox 360 GPU features |
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
-| **Game code** | 0 of 42,970 functions rewritten in C++ (0%) |
+| **Game code** | 0 of 42,964 functions rewritten in C++ (0%) |
 
 Updated 2026-12-25, built and tested with Any360 0.1.1391 (20f18942). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
@@ -153,10 +153,10 @@ The other Xbox 360 games recompiled on Any360, each with the same report:
 How Any360 is designed and how far it is: [the project page](https://github.com/GaetanVigner/Any360), [its progress](https://github.com/GaetanVigner/Any360/blob/main/docs/progress.svg), [the rule native functions follow](https://github.com/GaetanVigner/Any360/blob/main/docs/NATIVE_FUNCTIONS.md).
 
 <!-- title_readme:built-on end -->
-<!-- title_readme:running begin 2db78d37 -->
+<!-- title_readme:running begin 3924311f -->
 ## Running it
 
-Both bindings are on by default: the game's DLL modules load through Any360, every system call is on `any360::sys` and the GPU on `any360::gfx` (Vulkan). Menus and races play; races are still slow (see the benchmark).
+Both bindings are on by default: the game's DLL modules load through Any360, the system calls are on `any360::sys`, but for the video calls that no Any360 binding has yet (ReXGlue's runtime answers them), and the GPU on `any360::gfx` (Vulkan). Menus and races play; races are still slow (see the benchmark).
 
 ```
 splitsecond.exe

@@ -11,10 +11,10 @@ Generated on 2026-12-25 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 232 | 245 | 95% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel); the DLL modules' imports are forwarded to the executable's; the controller calls under Any360's input lock |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU); menus and the first race drawn through `any360::gfx` (Any360 0.1.1391: the recorded race route, 240 s, into the race) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 0 | 42,970 | 0% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 20 | 9,277 | 0.2% | replaced as units, not decompiled |
+| Game functions rewritten in C++ | 0 | 42,964 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 21 | 9,283 | 0.2% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 10,061 | - | kept recompiled or relinked from the vendor's library, not rewritten |
-| Instructions of rewritten functions | 405 | 3,481,403 | 0.01% | PowerPC instructions of the original |
+| Instructions of rewritten functions | 423 | 3,481,403 | 0.01% | PowerPC instructions of the original |
 
 ## System calls
 
@@ -311,19 +311,20 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | XDK D3DX and XGraphics (shader compiler) | library | 4,308 | 514,681 | 0 | 0 | 4,308 | 0% |
 | Havok Physics 5.5.0 | middleware | 4,515 | 291,769 | 0 | 0 | 4,515 | 0% |
 | FMOD Ex 4.28.00 | middleware | 2,541 | 211,387 | 0 | 0 | 2,541 | 0% |
-| SKIPPER.DLL | game | 2,616 | 126,050 | 0 | 0 | 2,616 | 0% |
+| SKIPPER.DLL | game | 2,611 | 125,870 | 0 | 0 | 2,611 | 0% |
 | XDK audio (XAudio, XMA) | library | 1,831 | 121,813 | 0 | 0 | 1,831 | 0% |
 | Quazal Net-Z | middleware | 2,873 | 119,242 | 0 | 0 | 2,873 | 0% |
 | XDK D3D runtime | library | 1,231 | 69,792 | 13 | 0 | 1,218 | 1.1% |
-| C runtime (CRT) | library | 861 | 54,794 | 5 | 0 | 856 | 0.6% |
+| C runtime (CRT) | library | 861 | 54,794 | 6 | 0 | 855 | 0.7% |
 | libpng 1.2.35 | library | 307 | 21,867 | 0 | 0 | 307 | 0% |
 | XAPI (Win32 layer over the kernel and XAM) | library | 373 | 20,434 | 2 | 0 | 371 | 0.5% |
 | XDK Xbox Live and voice (XOnline, XHV) | library | 257 | 16,586 | 0 | 0 | 257 | 0% |
 | Bink video | middleware | 132 | 15,918 | 0 | 0 | 132 | 0% |
 | zlib 1.2.3 | library | 109 | 14,376 | 0 | 0 | 109 | 0% |
-| DEFAULT.XEX (the loader) | game | 31 | 1,352 | 0 | 0 | 31 | 0% |
+| DEFAULT.XEX (the loader) | game | 30 | 863 | 0 | 0 | 30 | 0% |
+| library functions among the game code | library | 6 | 669 | 0 | 0 | 6 | 0% |
 
-<details><summary>The 20 rewritten functions</summary>
+<details><summary>The 21 rewritten functions</summary>
 
 | Address | Module | Instructions | Handler | File |
 |---|---|---|---|---|
@@ -332,6 +333,7 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | `888BE8B0` | C runtime (CRT) | 17 | `CrtIsnan` | splitsecond1_xdk_natives.cpp |
 | `888BF930` | C runtime (CRT) | 15 | `CrtStrchr` | splitsecond1_xdk_natives.cpp |
 | `888C5DC0` | C runtime (CRT) | 6 | `CrtGetExp` | splitsecond1_xdk_natives.cpp |
+| `888CEDC8` | C runtime (CRT) | 18 | `CrtMbtowc` | splitsecond1_xdk_natives.cpp |
 | `888D19C0` | XDK D3D runtime | 38 | `KIND` | splitsecond1_xdk_natives.cpp |
 | `888D1B28` | XDK D3D runtime | 38 | `KIND` | splitsecond1_xdk_natives.cpp |
 | `888D4070` | XDK D3D runtime | 32 | `KIND` | splitsecond1_xdk_natives.cpp |
