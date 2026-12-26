@@ -54,9 +54,9 @@ built, not run. The scripts are in the session's scratch folder (`bind-ready-spl
   lines and brackets, no buttons), the transition flares, the episode posters, Loading_Particles, OptionBar.
   The game ships the PlayStation art beside the Xbox art.
 - The cells, from the textures' texels (`--splitsecond_glyph_dump`, launch on 0.1.1477; the files are game art, kept on
-  the machine): circle_buttons is 32x32 cells, row 0 PlayStation cross, Xbox Y, B, A; row 1 Xbox X, PlayStation circle,
-  square, triangle. The dump is taken as the records are built: each texture's first 4 KB (its first 32x32 tile) was
-  not written yet, so the PlayStation cross cell and the 64x64 textures' layout are not read.
+  the machine): circle_buttons is 32x32 cells, row 0 Xbox Y, B, A, X. Corrected 2026-12-26 from a shot with each cell
+  replaced: the dump, taken as the records are built, read every cell one 32x32 tile (4 KB) late, so its decoding
+  showed a garbled first cell and the Xbox cells one place on; the 64x64 textures' layout is not read either.
 - The adapter (`src/splitsecond1_glyphs.cpp`, behind `--splitsecond_glyphs`, off by default): the Xbox cells of
   circle_buttons and Button_Xbox_Start become glyph pages when the CommonUI pack is built, and stop being pages before
   it is given back; `any360_copy_glyphs(splitsecond)` in CMakeLists.txt.
