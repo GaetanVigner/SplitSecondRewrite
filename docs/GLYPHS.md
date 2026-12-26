@@ -42,15 +42,29 @@ built, not run. The scripts are in the session's scratch folder (`bind-ready-spl
 - The archives (`RESIDENT.ARK`, 860 MB) name their entries by hash: the pack's texture names are not readable from the
   files without the hash and the archive format.
 
+## Done (2026-12-26)
+
+- The texture header (glyph trace, port 40e81a4, launch on Any360 0.1.1467): a record's game texture (+4 -> +44) is
+  the D3D header, its fetch constant at +0x1C (word 1: base address; word 2: width - 1, height - 1 << 13). The button
+  textures are 32-bit (format 6, `_RAW`); the others DXT5.
+- Release: sub_8864E3D8 (manager, pack id) gives a pack back: it finds the record whose id (+140) matches, releases
+  its textures through sub_8864DCF8 (its only caller), empties and frees the record. sub_8864E150 has one caller.
+- The CommonUI pack's 20 textures (names kept): Button_PS3_Start, Button_Xbox_Start, FE_Msg_Button_PS3_LTS,
+  FE_Msg_Button_XBOX_LS (64x64 each), circle_buttons (128x64), FE_PromptBar_Assets (1024x256: the bar's backgrounds,
+  lines and brackets, no buttons), the transition flares, the episode posters, Loading_Particles, OptionBar.
+  The game ships the PlayStation art beside the Xbox art.
+- The cells, from the textures' texels (`--splitsecond_glyph_dump`, launch on 0.1.1477; the files are game art, kept on
+  the machine): circle_buttons is 32x32 cells, row 0 PlayStation cross, Xbox Y, B, A; row 1 Xbox X, PlayStation circle,
+  square, triangle. The dump is taken as the records are built: each texture's first 4 KB (its first 32x32 tile) was
+  not written yet, so the PlayStation cross cell and the 64x64 textures' layout are not read.
+- The adapter (`src/splitsecond1_glyphs.cpp`, behind `--splitsecond_glyphs`, off by default): the Xbox cells of
+  circle_buttons and Button_Xbox_Start become glyph pages when the CommonUI pack is built, and stop being pages before
+  it is given back; `any360_copy_glyphs(splitsecond)` in CMakeLists.txt.
+
 ## Still to do
 
-1. The game texture behind a record (+4 -> +44): its D3D header, whose fetch constant gives the page's address and
-   size; and where a pack and its records are released (to drop their pages).
-2. Which of the CommonUI textures are the button bitmaps (A, B, X, Y, LB, RB, LT, RT, START, BACK, LS, RS, D-pad): by
-   name if the pack keeps names, else by a planned untimed launch that logs the pack's textures (name/hash, size,
-   format) once, with a diagnostic behind a switch.
-3. The adapter (`src/glyph_adapter.cpp`, behind `--splitsecond_glyphs`, off by default): bind the pack's texture
-   creation and release (as NFS MW binds its header build and release), record the button textures' pages, and call
-   `any360::host::rexglue::SetGlyphPages` at each change; `any360_copy_glyphs(splitsecond)` in CMakeLists.txt.
-4. Proof: a shot of the prompt bar on a planned untimed launch with a swapped binding (A/B) and a non-Xbox family,
-   before the switch defaults to on.
+1. FE_Msg_Button_XBOX_LS: its layout (a dump taken later, at the first prompt drawn), then its cell (the left stick,
+   whole-stick form, if it is one picture).
+2. Proof: a shot of the prompt bar on a planned untimed launch with `--splitsecond_glyphs=true`, a swapped binding
+   (A/B) and a non-Xbox family, before the switch defaults to on. The LB/RB/LT/RT/BACK prompts, if the bar shows any,
+   come from art not found yet in this pack.

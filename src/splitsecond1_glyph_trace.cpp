@@ -70,10 +70,8 @@ void Dump(const uint8_t* base, uint32_t texture, const std::string& name) {
 
 }  // namespace
 
-extern "C" void __imp__sub_8864E150(PPCContext& __restrict ctx, uint8_t* base);
-extern "C" void sub_8864E150(PPCContext& __restrict ctx, uint8_t* base) {
-  const uint32_t pack = ctx.r4.u32;
-  __imp__sub_8864E150(ctx, base);
+// Called by sub_8864E150's binding (splitsecond1_glyphs.cpp) once the title's code has built pack's texture records.
+void SplitSecondGlyphTrace(const uint8_t* base, uint32_t pack) {
   if (!REXCVAR_GET(splitsecond_glyph_trace) || !Plausible(pack)) return;
   const std::string path = Text(base, pack + 12, 128);
   if (path.find("UI") == std::string::npos) return;
