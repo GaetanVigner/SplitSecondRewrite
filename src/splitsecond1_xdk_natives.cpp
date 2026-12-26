@@ -12,7 +12,7 @@
 #define KIND(name) D3dState<::any360::host::rexglue::xdk::d3d_state::name>
 #define FIELD(name) D3dState<::any360::host::rexglue::xdk::d3d_state::Field<::any360::xdk::d3d_fields::name>>
 #define GUEST(address) extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base);
-GUEST(888D92D0)
+GUEST(888D92D0) GUEST(888E3F80) GUEST(888BC0D0)
 
 // The module's D3D device layout (d3d_layout.h, written by the build from Any360's titles/splitsecond/d3d_layout.json)
 // and the function D3DResource_Release calls on a resource whose count reached 0.
@@ -20,6 +20,9 @@ GUEST(888D92D0)
   namespace xdk = ::any360::host::rexglue::xdk;
   xdk::SetD3dLayout(splitsecond_d3d::kLayout);
   ::any360::host::rexglue::d3d_draw::g_runtime.destroy_resource = &sub_888D92D0;
+  // DrawVerticesUP's native calls the module's own BeginVertices and vertex copy (it declines while either is unset).
+  xdk::d3d_state::g_begin_vertices = &sub_888E3F80;
+  xdk::d3d_state::g_vertex_copy = &sub_888BC0D0;
   return true;
 }();
 
