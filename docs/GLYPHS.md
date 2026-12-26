@@ -61,6 +61,21 @@ built, not run. The scripts are in the session's scratch folder (`bind-ready-spl
   circle_buttons and Button_Xbox_Start become glyph pages when the CommonUI pack is built, and stop being pages before
   it is given back; `any360_copy_glyphs(splitsecond)` in CMakeLists.txt.
 
+## The art's style (for Any360's glyph variants)
+
+Read from the dumped textures (kept on the machine):
+- circle_buttons, Xbox cells (32x32 each): a round button seen from the front (no tilt), a near-black glossy disc with
+  a soft top highlight, a thin ring in the button's colour (A green, B red, X blue, Y yellow), the letter bold and in
+  the same colour, a faint dark outer shadow; the background transparent. Coloured, slightly 3D (glossy), not flat.
+- circle_buttons, PlayStation cells: a larger dark glossy bubble with a strong highlight, the symbol a thin pastel
+  outline (cross blue, circle pink, square pink-violet, triangle teal).
+- Button_Xbox_Start (64x64) and FE_Msg_Button_XBOX_LS (64x64): the same dark glossy look; Start a dark rounded
+  pill outlined in white; the stick a dark grey sphere with a white italic letter and small red arrowheads (its
+  directions). Both layouts are only partly read (their first 32x32 tile was not written when dumped).
+- The prompt bar around the buttons (FE_PromptBar_Assets, FE_promptBar_*): a crimson bar with thin white lines and
+  corner brackets; the glyph sits on it at 32x32, next to white text.
+So the matching Any360 variant: coloured, front view, dark glossy disc with a coloured ring and letter, transparent
+background, drawn at 32x32 (64x64 for Start and the stick).
 ## Still to do
 
 1. FE_Msg_Button_XBOX_LS: its layout (a dump taken later, at the first prompt drawn), then its cell (the left stick,
