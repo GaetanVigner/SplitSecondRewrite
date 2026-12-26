@@ -16,6 +16,7 @@ set(SPLITSECOND_SOURCES
     src/main.cpp
     src/any360_graphics.cpp
     src/any360_system.cpp
+    src/glyph_pages_bridge.cpp
 )
 
 if(WIN32)
@@ -48,8 +49,8 @@ any360_bind_d3d_gpu_wait(splitsecond_skipper "${CMAKE_CURRENT_SOURCE_DIR}/genera
 # titles/splitsecond/d3d_layout.json (tools/d3d_layout_header.py).
 target_sources(splitsecond_splitsecond1 PRIVATE src/splitsecond1_xdk_natives.cpp src/splitsecond1_glyph_trace.cpp
     src/splitsecond1_glyphs.cpp)
-# The adapter's glyph pages (any360/gfx/glyph_pages.h); SetGlyphPages itself is linked through any360_host_rexglue.
-target_include_directories(splitsecond_splitsecond1 PRIVATE "${SPLITSECOND_ANY360_DIR}/layer/gfx/include")
+# The adapter hands its glyph pages to the executable (src/glyph_pages_bridge.cpp): a module reaches only what Any360's
+# module bridge forwards.
 any360_d3d_layout(splitsecond_splitsecond1 splitsecond "${CMAKE_CURRENT_SOURCE_DIR}/generated/splitsecond1")
 set_source_files_properties(src/splitsecond1_xdk_natives.cpp TARGET_DIRECTORY splitsecond_splitsecond1
                             PROPERTIES SKIP_PRECOMPILE_HEADERS ON)

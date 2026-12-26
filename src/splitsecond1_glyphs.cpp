@@ -27,8 +27,12 @@
 #include <rex/logging.h>
 #include <rex/ppc.h>
 
-#include "any360/gfx/glyph_pages.h"
-#include "any360/host/rexglue.h"
+#include "any360/sys/input_glyphs.h"
+#include "glyph_pages_bridge.h"
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 REXCVAR_DEFINE_BOOL(splitsecond_glyphs, false, "Kernel",
                     "Draw the pad prompts with Any360's glyph sets (the CommonUI pack's button textures)");
@@ -76,23 +80,35 @@ const ButtonTexture kButtons[] = {
 
 struct Pack {
   uint32_t manager = 0, id = 0;
-  std::vector<any360::gfx::GlyphPage> pages;
+  std::vector<SplitSecondGlyphPage> pages;
 };
 
 std::mutex g_mutex;
 std::map<uint32_t, Pack> g_packs;  // the CommonUI pack records built and not given back, by record
 
+// The executable's glyph pages bridge (glyph_pages_bridge.h), found once by name.
+SplitSecondSetGlyphPagesFn SetPagesFn() {
+#ifdef _WIN32
+  static const auto fn = reinterpret_cast<SplitSecondSetGlyphPagesFn>(
+      reinterpret_cast<void*>(GetProcAddress(GetModuleHandleW(nullptr), kSplitSecondSetGlyphPages)));
+  return fn;
+#else
+  return nullptr;
+#endif
+}
+
 void Publish() {
-  std::vector<any360::gfx::GlyphPage> pages;
+  std::vector<SplitSecondGlyphPage> pages;
   for (const auto& [record, pack] : g_packs) pages.insert(pages.end(), pack.pages.begin(), pack.pages.end());
-  REXLOG_INFO("Split/Second glyphs: {} button textures", pages.size());
-  any360::host::rexglue::SetGlyphPages(std::move(pages));
+  const SplitSecondSetGlyphPagesFn set = SetPagesFn();
+  REXLOG_INFO("Split/Second glyphs: {} button textures{}", pages.size(), set ? "" : " (no glyph pages bridge in the executable)");
+  if (set) set(pages.data(), uint32_t(pages.size()));
 }
 
 // The pack's button textures as glyph pages: each texture found by name, its fetch constant giving its base and the
 // size the cells were read at (any other size: not the art they were read from, left alone).
-std::vector<any360::gfx::GlyphPage> ReadPages(const uint8_t* base, uint32_t pack) {
-  std::vector<any360::gfx::GlyphPage> pages;
+std::vector<SplitSecondGlyphPage> ReadPages(const uint8_t* base, uint32_t pack) {
+  std::vector<SplitSecondGlyphPage> pages;
   const uint32_t count = U32(base, pack + kPackCount), list = U32(base, pack + kPackList);
   if (!Plausible(list) || count > 4096) return pages;
   for (uint32_t i = 0; i < count; ++i) {
@@ -108,12 +124,11 @@ std::vector<any360::gfx::GlyphPage> ReadPages(const uint8_t* base, uint32_t pack
     const uint32_t word1 = U32(base, texture + kTextureFetch + 4), word2 = U32(base, texture + kTextureFetch + 8);
     const uint32_t width = (word2 & 0x1FFF) + 1, height = ((word2 >> 13) & 0x1FFF) + 1;
     if (width != button->width || height != button->height || !(word1 & 0xFFFFF000u)) continue;
-    any360::gfx::GlyphPage page;
-    page.base = word1 & 0xFFFFF000u;
-    page.width = width;
-    page.height = height;
-    for (const Cell& c : button->cells) page.cells.push_back({c.x, c.y, c.width, c.height, 0, c.control});
-    pages.push_back(std::move(page));
+    SplitSecondGlyphPage page{word1 & 0xFFFFF000u, width, height, 0, {}};
+    for (const Cell& c : button->cells) {
+      if (page.cell_count < 4) page.cells[page.cell_count++] = {c.x, c.y, c.width, c.height, uint32_t(c.control)};
+    }
+    pages.push_back(page);
   }
   return pages;
 }
@@ -121,7 +136,7 @@ std::vector<any360::gfx::GlyphPage> ReadPages(const uint8_t* base, uint32_t pack
 void Built(const uint8_t* base, uint32_t manager, uint32_t pack) {
   if (!REXCVAR_GET(splitsecond_glyphs) || !Plausible(pack)) return;
   if (Text(base, pack + kPackPath, 128).find("UI/CommonUI/Textures/CommonUI") == std::string::npos) return;
-  std::vector<any360::gfx::GlyphPage> pages = ReadPages(base, pack);
+  std::vector<SplitSecondGlyphPage> pages = ReadPages(base, pack);
   std::lock_guard lock(g_mutex);
   g_packs[pack] = {manager, U32(base, pack + kPackId), std::move(pages)};
   Publish();
