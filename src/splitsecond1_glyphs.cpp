@@ -12,8 +12,8 @@
 // stripped). Game texture: the D3D header, its fetch constant at +0x1C (word 1: base address; word 2: size).
 //
 // The cells (read from the textures' texels, kept on the machine, never in this repository):
-//   circle_buttons (128x64): 32x32 cells, row 0: PlayStation cross, Xbox Y, B, A; row 1: Xbox X, PlayStation circle,
-//   square, triangle. Only the Xbox cells are listed: an Xbox build draws those.
+//   circle_buttons (128x64): 32x32 cells, row 0: Xbox Y, B, A, X, as the game reads them (a shot with each cell
+//   replaced, 2026-12-26; the dump had read every cell one tile late). Only the Xbox cells are listed.
 //   Button_Xbox_Start (64x64): Start, the whole texture.
 // FE_Msg_Button_XBOX_LS (64x64), the message boxes' left stick, waits for a shot that shows its layout.
 #include <cstdint>
@@ -71,10 +71,10 @@ struct ButtonTexture {
 };
 const ButtonTexture kButtons[] = {
     {"circle_buttons", 128, 64,
-     {{0, 32, 32, 32, XboxControl::kX},
-      {32, 0, 32, 32, XboxControl::kY},
-      {64, 0, 32, 32, XboxControl::kB},
-      {96, 0, 32, 32, XboxControl::kA}}},
+     {{0, 0, 32, 32, XboxControl::kY},
+      {32, 0, 32, 32, XboxControl::kB},
+      {64, 0, 32, 32, XboxControl::kA},
+      {96, 0, 32, 32, XboxControl::kX}}},
     {"Button_Xbox_Start", 64, 64, {{0, 0, 64, 64, XboxControl::kStart}}},
 };
 
