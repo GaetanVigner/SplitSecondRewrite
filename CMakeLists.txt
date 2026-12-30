@@ -47,7 +47,7 @@ any360_bind_d3d_gpu_wait(splitsecond_splitsecond1 "${CMAKE_CURRENT_SOURCE_DIR}/g
 any360_bind_d3d_gpu_wait(splitsecond_skipper "${CMAKE_CURRENT_SOURCE_DIR}/generated/skipper" MODULE)
 # The game module's other XDK library functions, and its D3D device layout, which the build writes from Any360's
 # titles/splitsecond/d3d_layout.json (tools/d3d_layout_header.py).
-target_sources(splitsecond_splitsecond1 PRIVATE src/splitsecond1_xdk_natives.cpp src/splitsecond1_glyph_trace.cpp
+target_sources(splitsecond_splitsecond1 PRIVATE src/splitsecond1_xdk_natives.cpp src/splitsecond1_glyph_trace.cpp src/splitsecond1_frame_trace.cpp
     src/splitsecond1_glyphs.cpp)
 # The adapter hands its glyph pages to the executable (src/glyph_pages_bridge.cpp): a module reaches only what Any360's
 # module bridge forwards.
