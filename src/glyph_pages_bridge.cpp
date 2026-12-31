@@ -7,7 +7,7 @@
 #include "any360/gfx/glyph_pages.h"
 #include "any360/host/rexglue.h"
 
-extern "C" __declspec(dllexport) void splitsecond_set_glyph_pages(const SplitSecondGlyphPage* pages, uint32_t count) {
+extern "C" SPLITSECOND_EXPORT void splitsecond_set_glyph_pages(const SplitSecondGlyphPage* pages, uint32_t count) {
   std::vector<any360::gfx::GlyphPage> out;
   out.reserve(count);
   for (uint32_t i = 0; i < count; ++i) {

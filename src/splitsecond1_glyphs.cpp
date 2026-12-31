@@ -32,6 +32,8 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#else
+#include <dlfcn.h>
 #endif
 
 REXCVAR_DEFINE_BOOL(splitsecond_glyphs, false, "Kernel",
@@ -93,7 +95,8 @@ SplitSecondSetGlyphPagesFn SetPagesFn() {
       reinterpret_cast<void*>(GetProcAddress(GetModuleHandleW(nullptr), kSplitSecondSetGlyphPages)));
   return fn;
 #else
-  return nullptr;
+  static const auto fn = reinterpret_cast<SplitSecondSetGlyphPagesFn>(dlsym(RTLD_DEFAULT, kSplitSecondSetGlyphPages));
+  return fn;
 #endif
 }
 

@@ -83,6 +83,9 @@ endif()
 
 # The runtime next to the executable (its RUNPATH is $ORIGIN); build.ps1 does it on Windows.
 if(NOT WIN32)
+  # SPLITSECOND1.DLL's adapter finds the glyph pages bridge in the executable by name (dlsym).
+  set_target_properties(splitsecond PROPERTIES ENABLE_EXPORTS ON)
+  target_link_libraries(splitsecond_splitsecond1 PRIVATE ${CMAKE_DL_LIBS})
   foreach(_rex_lib rex::runtime rex::gpu-xenos)
     if(TARGET ${_rex_lib})
       add_custom_command(TARGET splitsecond POST_BUILD
@@ -95,3 +98,16 @@ endif()
 # The pad prompts on Any360's glyph sets (src/splitsecond1_glyphs.cpp, --splitsecond_glyphs): the sets copied beside the
 # executable.
 any360_copy_glyphs(splitsecond)
+
+# The executable's export the game module looks up by name (src/glyph_pages_bridge.h) is in its export table. Reads the
+# file only: no launch, no GPU.
+enable_testing()
+if(WIN32)
+  get_filename_component(_compiler_dir "${CMAKE_CXX_COMPILER}" DIRECTORY)
+  find_program(SPLITSECOND_SYMBOL_TOOL llvm-readobj HINTS "${_compiler_dir}" REQUIRED)
+else()
+  set(SPLITSECOND_SYMBOL_TOOL "${CMAKE_NM}")
+endif()
+add_test(NAME splitsecond_glyph_pages_export
+  COMMAND ${CMAKE_COMMAND} "-DTOOL=${SPLITSECOND_SYMBOL_TOOL}" "-DBINARY=$<TARGET_FILE:splitsecond>"
+    -P "${CMAKE_CURRENT_SOURCE_DIR}/tools/check_export.cmake")

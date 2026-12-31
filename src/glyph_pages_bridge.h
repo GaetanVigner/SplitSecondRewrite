@@ -6,6 +6,13 @@
 
 #include <cstdint>
 
+// Exported by name from the executable, on every platform.
+#ifdef _WIN32
+#define SPLITSECOND_EXPORT __declspec(dllexport)
+#else
+#define SPLITSECOND_EXPORT __attribute__((visibility("default")))
+#endif
+
 struct SplitSecondGlyphCell {
   uint32_t x, y, width, height;
   uint32_t control;  // any360::sys::XboxControl
