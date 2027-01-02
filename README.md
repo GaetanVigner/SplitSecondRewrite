@@ -166,7 +166,12 @@ splitsecond.exe
 <!-- title_readme:building begin 02710bc2 -->
 ## Building it yourself
 
-Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 (`-Sdk`, the folder with `bin\rexglue.exe`, `include\` and `lib\`), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
+Windows, Visual Studio 2022 with the C++ and Clang tools, an install of the ReXGlue SDK v0.10.0 with this port's runtime and Any360's patched code generator (`-Sdk`, the folder with `bin\rexglue.exe`, `include\` and `lib\`; see "The SDK" below), an [Any360](https://github.com/GaetanVigner/Any360) checkout (`-Any360`) and FFmpeg's headers for the XMA decoder (`-FFmpeg`).
+
+The SDK. The public `rexglue.exe` must not be used: it rounds the fused vector multiply-adds twice and mistranslates some vector packs. Build the install from the public v0.10.0 one:
+
+- `powershell -File tools\build-rexglue-sdk.ps1 -BaseInstall <public SDK> -Install <runtime SDK> -WorkDir <build folder>` builds this port's runtime (the patches in [patches/rexglue-sdk](patches/rexglue-sdk)).
+- In the Any360 checkout, `powershell -File sdk\build-rexglue.ps1 -Base <runtime SDK> -Shared <folder>` builds `rexglue.exe` with Any360's patch series ([sdk/rexglue-sdk/patches](https://github.com/GaetanVigner/Any360/tree/main/sdk/rexglue-sdk/patches)). `<folder>\win-amd64` is the `<sdk>` below; `codegen.ps1` and `build.ps1` stop on any other generator.
 
 1. Extract your disc into `game\` (for example with [extract-xiso](https://github.com/XboxDev/extract-xiso)), or make `game\` a junction to it, so that `game\default.xex`, `game\skipper.dll` and `game\splitsecond1.dll` exist.
 2. `powershell -File codegen.ps1 -Sdk <sdk>` generates the C++ into `generated\default\`, `generated\skipper\` and `generated\splitsecond1\` (one codegen run per DLL).

@@ -1,8 +1,9 @@
 # Builds splitsecond.exe (Release) into out\build with Visual Studio's Clang, against the ReXGlue SDK install given by -Sdk
 # and the Any360 checkout given by -Any360.
 param(
-    # Built from patches\rexglue-sdk by tools\build-rexglue-sdk.ps1 (docs\rexglue-patches.md).
-    [string]$Sdk = 'F:\Split-Second\rexglue-sdk-win-amd64-patchset',
+    # The runtime built from patches\rexglue-sdk (tools\build-rexglue-sdk.ps1, docs\rexglue-patches.md) with Any360's
+    # patched generator (its sdk\build-rexglue.ps1 over that install; README, "Building it yourself").
+    [string]$Sdk = 'D:\splitsecond-sdk\win-amd64',
     [string]$Config = 'Release',
     [string]$BuildDir = 'out\build',
     [string]$Any360 = 'F:\Any360\any360',
@@ -13,6 +14,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
+& (Join-Path $root 'tools\check-sdk.ps1') -Sdk $Sdk
 $vswhere = Join-Path ${env:ProgramFiles(x86)} 'Microsoft Visual Studio\Installer\vswhere.exe'
 $vs = "$(& $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Llvm.Clang -property installationPath)".Trim()
 $llvm = Join-Path $vs 'VC\Tools\Llvm\x64\bin'

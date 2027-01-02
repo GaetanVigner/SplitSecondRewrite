@@ -11,7 +11,9 @@
 
   The install folder starts as a copy of -BaseInstall (an SDK install with the stock headers, CMake package and codegen
   tool); bin\rexruntime.dll, lib\rexruntime.lib and bin\rexgpu-xenos.dll are then replaced by the build's, and
-  rexruntime-patch-Release.txt records the baseline, build settings and patch hashes. Pass the folder to build.ps1 -Sdk.
+  rexruntime-patch-Release.txt records the baseline, build settings and patch hashes. Its rexglue.exe stays the one of
+  -BaseInstall: pass the folder to Any360's sdk\build-rexglue.ps1 -Base, and the install that makes to codegen.ps1 and
+  build.ps1 -Sdk (they stop on an unpatched generator).
 
   The Linux SDK is built from the same patches (Linux ones included) in a jammy container by the release tooling.
 
